@@ -556,7 +556,7 @@ body.student .layout{grid-template-columns:minmax(0,1fr)}
 
 <style id="sheetcss">
 /* ===== Arbeitsblatt (Druck, A4) – feste Druckfarben ===== */
-.paper{width:210mm;height:297mm;background:#fff;color:#1a1a1a;padding:11mm 12mm;font-family:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.35;display:flex;flex-direction:column;overflow:hidden}
+.paper{box-sizing:border-box;width:210mm;height:297mm;overflow:hidden;background:#fff;color:#1a1a1a;padding:11mm 12mm;font-family:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.35;display:flex;flex-direction:column;overflow:hidden}
 .paper *{box-sizing:border-box}
 .ws{display:flex;flex-direction:column;gap:3.2mm;flex:1;min-height:0}
 .ws.part{flex:none;overflow:hidden}
@@ -763,9 +763,9 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
             <label class="check"><input type="checkbox" id="wsIcon" checked> Ziel-Bild im Kopf</label>
             <label class="check" id="wsSolF" hidden><input type="checkbox" id="wsSol"> Lösung eintragen</label>
             <button class="btn primary" id="printBtn" type="button" hidden>Drucken</button>
-            <button class="btn primary" id="saveBtn" type="button">Blatt als Datei speichern</button>
+            <button class="btn primary" id="saveBtn" type="button">Blatt als PDF speichern</button>
             <p class="msg" id="saveMsg"></p>
-            <p class="note" id="saveHint">Die Datei öffnet im Browser und ist auf A4 eingestellt. Zum Drucken dort einfach „Drucken“ wählen.</p>
+            <p class="note" id="saveHint">„Speichern“ erstellt eine PDF-Datei in A4 – zum Drucken, Teilen oder Hochladen.</p>
           </div>
           <div class="stage"><div class="stage-in" id="stageIn"></div></div>
         </div>
@@ -811,7 +811,7 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
                 <button type="button" data-q="6" aria-pressed="true">6 Karten</button>
               </div>
               <button class="btn" type="button" id="qrPrint" hidden>Drucken</button>
-              <button class="btn" type="button" id="qrSave">Speichern</button>
+              <button class="btn" type="button" id="qrSave">Als PDF speichern</button>
             </div>
             <p class="msg" id="qrMsg"></p>
           </div>
@@ -847,7 +847,7 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
               <label class="check"><input type="checkbox" id="rzName" checked> Name &amp; Datum</label>
               <div class="bar">
                 <button class="btn primary" type="button" id="rzPrint" hidden>Drucken</button>
-                <button class="btn primary" type="button" id="rzSave">Speichern</button>
+                <button class="btn primary" type="button" id="rzSave">Als PDF speichern</button>
               </div>
               <p class="msg" id="rzMsg"></p>
               <p class="note">Gedruckt wird genau das Rätsel, das du hier siehst. Für das Lösungsblatt „Lösung zeigen“ anhaken und noch einmal drucken.</p>
@@ -871,7 +871,7 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
             <button class="btn sun" type="button" id="gmNew">Neu mischen</button>
             <div class="bar">
               <button class="btn primary" type="button" id="gmPrint" hidden>Drucken</button>
-              <button class="btn primary" type="button" id="gmSave">Speichern</button>
+              <button class="btn primary" type="button" id="gmSave">Als PDF speichern</button>
             </div>
             <p class="msg" id="gmMsg"></p>
             <div class="rules-box" id="gmInfo"></div>
@@ -898,9 +898,9 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
               <label class="check" id="lsLinesF"><input type="checkbox" id="lsLines" checked> Schreiblinien</label>
               <label class="check"><input type="checkbox" id="lsName" checked> Name &amp; Datum</label>
               <div class="field"><span class="lbl" id="lsSheetLbl">Arbeitsblatt</span>
-                <div class="bar"><button class="btn primary" type="button" id="lsPrint" hidden>Drucken</button><button class="btn primary" type="button" id="lsSave">Speichern</button></div></div>
+                <div class="bar"><button class="btn primary" type="button" id="lsPrint" hidden>Drucken</button><button class="btn primary" type="button" id="lsSave">Als PDF speichern</button></div></div>
               <div class="field"><span class="lbl">Stundenbild (für dich)</span>
-                <div class="bar"><button class="btn" type="button" id="lpPrint" hidden>Drucken</button><button class="btn" type="button" id="lpSave">Speichern</button></div></div>
+                <div class="bar"><button class="btn" type="button" id="lpPrint" hidden>Drucken</button><button class="btn" type="button" id="lpSave">Als PDF speichern</button></div></div>
               <p class="msg" id="lsMsg"></p>
             </div>
             <div class="stage"><div class="pages" id="lsPages"></div></div>
@@ -918,7 +918,7 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
           <div class="qr-code" id="dgQr" aria-label="QR-Code"></div>
           <div class="qr-side">
             <h3>Dieses Blatt aufs iPad schicken</h3>
-            <p class="note" style="margin:0">Die Kinder scannen den Code und landen direkt bei diesem Blatt. Was sie eintragen, bleibt auf ihrem iPad gespeichert, auch wenn sie die Seite schließen. Mit „Abgeben“ entsteht eine A4-Datei, die sie dir schicken (z. B. über AirDrop, Teams oder Mail).</p>
+            <p class="note" style="margin:0">Die Kinder scannen den Code und landen direkt bei diesem Blatt. Was sie eintragen, bleibt auf ihrem iPad gespeichert, auch wenn sie die Seite schließen. Mit „Abgeben“ entsteht eine PDF-Datei in A4, die sie dir schicken (z. B. über AirDrop, Teams oder Mail).</p>
             <div class="qr-url"><code id="dgUrl"></code><button class="btn" type="button" id="dgCopy">Link kopieren</button><button class="btn sun" type="button" id="dgBig">Groß zeigen</button></div>
           </div>
         </div>
@@ -968,7 +968,7 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
               </div>
               <div class="bar">
                 <button class="btn primary" type="button" id="ezPrint" hidden>Drucken</button>
-                <button class="btn primary" type="button" id="ezSave">Speichern</button>
+                <button class="btn primary" type="button" id="ezSave">Als PDF speichern</button>
               </div>
               <p class="msg" id="ezMsg"></p>
               <div class="rules-box"><b>So geht's auf Papier</b><p>Jedes Rätselblatt in ein eigenes Kuvert stecken. Hat ein Team einen Code, prüfst du ihn (oder ein echtes Zahlen- oder Buchstabenschloss) und gibst die passende Karte aus. Mit allen Buchstaben knackt das Team das Passwort – im Profi-Modus kommt die Geheimzahl aus den beiden Geheimschlössern dazu. Tippkarten legst du verdeckt auf dein Pult, jedes Team darf sich höchstens drei holen.</p></div>
@@ -1423,16 +1423,91 @@ function printDoc(doc,msgEl){
   if(!w){msgEl.textContent="Das neue Fenster wurde blockiert. Bitte Pop-ups für diese Seite erlauben.";return;}
   w.document.open(); w.document.write(doc.replace("</body>","<script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body>")); w.document.close();
 }
-async function saveDoc(doc,fname,msgEl){
-  msgEl.textContent="";
+/* PDF direkt im Browser: jede A4-Seite wird als Bild gezeichnet und in eine PDF-Datei gepackt */
+let pdfFontCSS=null;
+async function pdfFonts(){
+  if(pdfFontCSS!==null) return pdfFontCSS;
+  pdfFontCSS="";
+  try{
+    const toData=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b);});
+    const href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=block";
+    let css=await (await fetch(href)).text();
+    const blocks=css.split(/(?=\/\*)/).filter(b=>/^\/\*\s*latin(-ext)?\s*\*\//.test(b));
+    if(blocks.length) css=blocks.join("");
+    for(const u of [...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m=>m[1]))]) css=css.split(u).join(await toData(await (await fetch(u)).blob()));
+    pdfFontCSS=css;
+  }catch(e){pdfFontCSS="";}
+  return pdfFontCSS;
+}
+function pdfBlob(pages){
+  const enc=new TextEncoder(), parts=[], offs=[]; let len=0;
+  const push=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length;};
+  const obj=(n,body)=>{offs[n]=len;push(`${n} 0 obj\n`);body.forEach(push);push("\nendobj\n");};
+  push("%PDF-1.4\n%âãÏÓ\n");
+  const n=pages.length, tot=3+3*n;
+  obj(1,["<< /Type /Catalog /Pages 2 0 R >>"]);
+  obj(2,[`<< /Type /Pages /Kids [${pages.map((p,i)=>`${3+3*i} 0 R`).join(" ")}] /Count ${n} >>`]);
+  pages.forEach((p,i)=>{const a=3+3*i, ph=(595.28*p.h/p.w).toFixed(2), c=`q 595.28 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+    obj(a,[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 ${ph}] /Resources << /XObject << /Im0 ${a+1} 0 R >> >> /Contents ${a+2} 0 R >>`]);
+    obj(a+1,[`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /${p.filter} /Length ${p.data.length} >>\nstream\n`,p.data,"\nendstream"]);
+    obj(a+2,[`<< /Length ${c.length} >>\nstream\n${c}\nendstream`]);});
+  const xref=len;
+  push(`xref\n0 ${tot}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join(""));
+  push(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts,{type:"application/pdf"});
+}
+async function docToPdf(doc,prog){
+  const d=new DOMParser().parseFromString(doc,"text/html");
+  const css=[...d.querySelectorAll("style")].map(s=>s.textContent).join("\n");
+  const fonts=await pdfFonts(), W=794, S=2, out=[];
+  const papers=[...d.querySelectorAll(".paper")];
+  const cv=document.createElement("canvas"), ctx=cv.getContext("2d");
+  const probe=document.createElement("div"); probe.style.cssText="position:absolute;left:-10000px;top:0;width:794px;visibility:hidden"; document.body.appendChild(probe);
+  const flate="CompressionStream" in window;
+  for(let i=0;i<papers.length;i++){
+    prog&&prog(i+1,papers.length);
+    probe.innerHTML=papers[i].outerHTML; const H=Math.min(1123*4,Math.max(1123,Math.ceil(probe.firstElementChild.getBoundingClientRect().height)));
+    cv.width=W*S; cv.height=H*S;
+    const root=d.createElement("div"); root.setAttribute("class","pdfroot");
+    const st=d.createElement("style");
+    st.textContent=fonts+css+`.pdfroot{width:${W}px;height:${H}px;overflow:hidden;background:#fff}.pdfroot .paper{margin:0!important;box-shadow:none!important}`;
+    root.appendChild(st); root.appendChild(papers[i].cloneNode(true));
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W*S}" height="${H*S}" viewBox="0 0 ${W} ${H}"><foreignObject x="0" y="0" width="${W}" height="${H}">${new XMLSerializer().serializeToString(root)}</foreignObject></svg>`;
+    const img=new Image();
+    await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error("svg"));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);});
+    for(let k=0;k<2;k++){ /* zweimal zeichnen: Safari lädt Bilder im SVG manchmal erst beim zweiten Mal */
+      ctx.fillStyle="#fff"; ctx.fillRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height);
+      if(k===0) await new Promise(r=>setTimeout(r,120));
+    }
+    let data, filter;
+    if(flate){
+      const px=ctx.getImageData(0,0,cv.width,cv.height).data, rgb=new Uint8Array(cv.width*cv.height*3);
+      for(let s=0,t=0;s<px.length;s+=4,t+=3){rgb[t]=px[s];rgb[t+1]=px[s+1];rgb[t+2]=px[s+2];}
+      data=new Uint8Array(await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer()); filter="FlateDecode";
+    }else{
+      const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92)); data=new Uint8Array(await b.arrayBuffer()); filter="DCTDecode";
+    }
+    out.push({w:cv.width,h:cv.height,data,filter});
+  }
+  cv.width=cv.height=0; probe.remove();
+  return pdfBlob(out);
+}
+async function saveDoc(doc,fname,msgEl,pre){
+  msgEl.textContent="PDF wird erstellt …";
+  let data=doc, name=fname;
+  try{
+    data=pre||await docToPdf(doc,(i,n)=>{msgEl.textContent=n>1?`PDF wird erstellt … Seite ${i} von ${n}`:"PDF wird erstellt …";});
+    name=fname.replace(/\.html$/,".pdf");
+  }catch(e){data=doc;name=fname;}
+  const isPdf=name.endsWith(".pdf");
   if(STANDALONE){
-    const url=URL.createObjectURL(new Blob([doc],{type:"text/html"}));
-    const a=document.createElement("a"); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),2000);
-    msgEl.textContent="Gespeichert."; return;
+    const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:"text/html"}));
+    const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    msgEl.textContent=isPdf?"Als PDF gespeichert.":"Als Webseite gespeichert (PDF ging in diesem Browser nicht). Datei öffnen und drucken."; return;
   }
   if(!dl){msgEl.textContent="Speichern ist in dieser Ansicht nicht möglich.";return;}
-  try{await dl.save({filename:fname,data:doc});msgEl.textContent="Gespeichert. Datei öffnen und drucken.";}
+  try{await dl.save({filename:name,data});msgEl.textContent=isPdf?"Als PDF gespeichert.":"Als Webseite gespeichert (PDF ging hier nicht). Datei öffnen und drucken.";}
   catch(e){msgEl.textContent=e&&e.code==="declined"?"Speichern abgebrochen.":"Speichern hat nicht geklappt. Bitte noch einmal versuchen.";}
 }
 if(STANDALONE){
@@ -2741,12 +2816,14 @@ async function dgDeliver(){
   const nm=`${DG.v._name.trim()}_${ds.t}${ds.goal?"_Ziel"+DG.goal:""}`;
   const doc=makeDoc(dgPaper(),nm.replace(/_/g," ")).replace('<div class="paper">','<div class="paper" style="height:auto;min-height:297mm;overflow:visible">').replace(".paper{break-after:page}",".nobox::before{display:none!important}.paper{break-after:page}");
   const fname=fileName(nm);
+  let pdf=null; msg.textContent="PDF wird erstellt …";
+  try{pdf=await docToPdf(doc);}catch(e){pdf=null;}
   if(STANDALONE){
-    try{const file=new File([doc],fname,{type:"text/html"});
+    try{const file=pdf?new File([pdf],fname.replace(/\.html$/,".pdf"),{type:"application/pdf"}):new File([doc],fname,{type:"text/html"});
       if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:ds.t});msg.textContent="Abgegeben! Danke.";return;}
     }catch(e){if(e&&e.name==="AbortError"){msg.textContent="Abgeben abgebrochen.";return;}}
   }
-  saveDoc(doc,fname,msg);
+  saveDoc(doc,fname,msg,pdf);
 }
 $("#dgSheet").addEventListener("change",()=>{DG.id=$("#dgSheet").value;renderDigital();});
 $("#dgGoal").addEventListener("change",()=>{DG.goal=+$("#dgGoal").value;renderDigital();});

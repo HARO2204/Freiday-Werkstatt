@@ -30,7 +30,7 @@ Escape-Rooms: `#schueler-escape-meer`, `#schueler-escape-klima`, `#schueler-esca
 
 - Alle Texte und Aufgaben sind selbst formuliert. Fremde Inhalte werden nur verlinkt (z. B. [frei-day.at](https://www.frei-day.at/)).
 - Die ganze Werkstatt steckt in einer einzigen Datei: `index.html`. Es braucht keine Installation.
-- Arbeitsblätter lassen sich direkt aus dem Browser drucken oder als Datei speichern.
+- Arbeitsblätter lassen sich direkt aus dem Browser drucken oder als PDF (A4) speichern. Die PDF entsteht im Browser, ohne Upload.
 
 ## Bilder
 
