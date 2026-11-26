@@ -9,7 +9,7 @@ Direkt zu einer Übung: `#schueler-detektiv`, `#schueler-nummer`, `#schueler-wf-
 
 Digitale Arbeitsblätter: `#schueler-blatt-logbuch-13` – statt `logbuch` geht auch `steckbrief`, `ideen`, `recherche`, `reflexion`, `lesen`, `merk`, `abc`, `elfchen`, `zeitung`, `slogan`, `plakat`, `brief`, `comic`, `erfinder` oder `check` (bei `brief` und `check` ohne Zielnummer).
 
-Escape-Rooms: `#schueler-escape-meer`, `#schueler-escape-klima`, `#schueler-escape-garten`, `#schueler-escape-agenda`, `#schueler-escape-fair`, `#schueler-escape-gesund`, `#schueler-escape-erfinder`.
+Escape-Rooms: `#schueler-escape-meer`, `#schueler-escape-klima`, `#schueler-escape-garten`, `#schueler-escape-agenda`, `#schueler-escape-fair`, `#schueler-escape-gesund`, `#schueler-escape-erfinder`. Mit `-profi` am Ende startet der Profi-Modus, z. B. `#schueler-escape-meer-profi`.
 
 ## Inhalt
 
@@ -23,7 +23,7 @@ Escape-Rooms: `#schueler-escape-meer`, `#schueler-escape-klima`, `#schueler-esca
 | Stillarbeit | 13 Stundenbilder à 50 Minuten mit Arbeitsblatt (Lesen & verstehen, Merktext & Heftseite, Stillarbeits-Plan, Ziel-ABC, Elfchen, Zeitungsbericht, Diagramm lesen, Slogan & Werbeplakat, Ziel-Plakat, Brief an mich 2030, Comic, Erfinder-Skizze, Nachhaltigkeits-Check) plus Rätselstunde; Merktexte und Lesetexte zu allen 17 Zielen; bearbeitbarer Stillarbeits-Plan mit QR-Codes (auch für eigene Videos); Schreiblinien abschaltbar |
 | Digital ausfüllen | 11 Arbeitsblätter als iPad-Formulare mit Zeichenflächen, automatischem Zwischenspeichern, Selbstkontrolle und Abgabe als A4-Datei; QR-Code je Blatt |
 | Klassenspiel | Zukunfts-Show (15 Stufen, 3 Joker, Sicherheitsstufen) und Team-Quiz (2–5 Teams, Timer, Siegerpodest) für den Beamer |
-| Escape-Rooms | 7 Räume (SOS im Ozean, Mission Klima-Code, Das Rätsel im Schulgarten, Die verschwundene Agenda 2030, Die Fair-Detektive, Gesund durch den Tag, Die Erfinder-Werkstatt) mit je 5 Schlössern und Endschloss; am iPad spielbar (Timer, Tipps, Fortschritt bleibt gespeichert, Urkunde) oder als Druckpaket (Lehrerblatt, Lösungsbogen, Rätselblätter, Tipp- und Buchstabenkarten, Urkunde) |
+| Escape-Rooms | 7 Räume (SOS im Ozean, Mission Klima-Code, Das Rätsel im Schulgarten, Die verschwundene Agenda 2030, Die Fair-Detektive, Gesund durch den Tag, Die Erfinder-Werkstatt) in zwei Stufen: Entdecker (5 Schlösser) und Profi (7 Schlösser mit Morse-Code, Code-Knacker, Bilder-Rechnung, Taschenlampe, Koordinaten-Gitter und Logikrätsel; Endschloss mit Passwort + Geheimzahl); am iPad spielbar mit Funkspruch zum Start, Zwischenmeldungen, Alarm bei halber Zeit und 5 Minuten, optionaler Strafzeit, Schatztruhe und Konfetti (Fortschritt bleibt gespeichert, Urkunde) oder als Druckpaket (Lehrerblatt, Lösungsbogen, Rätselblätter, Tipp- und Buchstabenkarten, Urkunde) |
 | Ablauf & Planung | fünf Projektphasen und ein Vorschlag für einen Freiday-Vormittag |
 
 ## Hinweise
