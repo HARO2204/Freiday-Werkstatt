@@ -427,6 +427,37 @@ body:not(.student) .read-card{order:2}
 .ez-win .word{font:800 clamp(40px,8vw,90px) var(--f-display);letter-spacing:.2em}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
 
+/* Stillarbeits-Plan-Editor */
+.plan-ed{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.pe-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pe-rows{display:flex;flex-direction:column;gap:6px}
+.pe-row{display:grid;grid-template-columns:26px 74px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px;border-radius:8px;background:var(--surface-2)}
+.pe-n{font-weight:800;padding-top:8px;text-align:center;font-variant-numeric:tabular-nums}
+.pe-k{border:1.5px solid var(--line);border-radius:999px;padding:6px 0;font-weight:700;font-size:13px;background:var(--surface)}
+.pe-k[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pe-fields{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pe-fields input,.pe-fields textarea{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 9px;font:inherit;width:100%;color:var(--ink)}
+.pe-fields textarea{resize:vertical;line-height:1.35}
+.pe-fields input.pe-l{font-size:13px}
+.pe-fields input.bad{border-color:var(--bad)}
+.pe-btns{display:flex;gap:4px}
+.pe-btns button{width:32px;height:32px;border:1px solid var(--line);background:var(--surface);border-radius:6px;color:var(--ink)}
+.pe-btns button:disabled{opacity:.35}
+@media (max-width:600px){.pe-row{grid-template-columns:24px minmax(0,1fr)}.pe-k,.pe-fields,.pe-btns{grid-column:2}.pe-k{width:90px}}
+/* Merktext am Bildschirm */
+.merk-s{border:2px solid var(--ink);border-radius:12px;padding:16px 20px;max-width:68ch;font-size:clamp(17px,2vw,20px);line-height:1.6;background:var(--surface)}
+.merk-s h3{font-size:clamp(20px,2.4vw,24px);display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.merk-s h3 img{width:40px;height:40px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.merk-s .l{font-weight:700;text-decoration:underline;margin-top:8px}
+.merk-s .t{padding-left:18px}
+.dg-abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.dg-abc label{display:flex;gap:8px;align-items:center}
+.dg-abc b{flex:none;width:36px;height:36px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:8px;font-family:var(--f-display);font-size:18px}
+.dg-elf{background:var(--surface-2);border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;font-size:15px}
+@media (max-width:620px){.dg-elf{grid-template-columns:minmax(0,1fr)}}
+.dg-elf .ex{text-align:center;font-style:italic;font-size:18px;line-height:1.7}
+.dg-f input.center{text-align:center}
+
 /* Ablauf */
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;counter-reset:ph}
 .ph{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
@@ -525,6 +556,12 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
 .panel6>div{border:1.4px solid #222;border-radius:2mm;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5mm}
 .panel6>div span{border-top:1px solid #9a9a9a;height:7mm}
 .chk td{height:13mm}
+.merk{border:2.4px solid #222;border-radius:3mm;padding:3mm 4.5mm;display:flex;flex-direction:column;gap:.4mm;font-size:11.5pt;line-height:1.4;break-inside:avoid}
+.merk-h{display:flex;align-items:center;gap:2.5mm;font:800 14pt "Bricolage Grotesque",Arial,sans-serif;margin-bottom:.8mm}
+.merk-tag{font:700 8pt "Atkinson Hyperlegible",Arial,sans-serif;letter-spacing:.4mm;text-transform:uppercase;border:1.2px solid #222;border-radius:1mm;padding:.3mm 1.6mm}
+.merk-l{font-weight:700;text-decoration:underline;margin-top:1mm}
+.merk-t{padding-left:4mm}
+.nolines .lines{background-image:none!important}
 .paper .ez-txt{margin:0;font-size:11pt;line-height:1.5}
 .paper .ez-big{font:800 26pt/1.2 "Bricolage Grotesque",Arial,sans-serif;letter-spacing:4mm;text-align:center;border:1.5px solid #222;border-radius:3mm;padding:4mm}
 .paper .ez-key{font-weight:700;font-size:10.5pt}
@@ -661,6 +698,7 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
                 <option value="schueler-kreuz">Kreuzworträtsel – gewähltes Ziel</option>
                 <option value="schueler-wort">Wortsuche – gewähltes Ziel</option>
                 <option value="schueler-lesen">Lesetext zum Vorlesen – gewähltes Ziel</option>
+                <option value="schueler-merk">Merktext zum Abschreiben – gewähltes Ziel</option>
               </select></div>
             <div class="qr-url"><code id="qrUrl"></code><button class="btn" type="button" id="qrCopy">Link kopieren</button></div>
             <div class="bar">
@@ -747,15 +785,19 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
         <div class="read-card" id="readCard"></div>
         <div class="teacher-only still-plans">
           <h2 style="font-size:22px">Stundenbilder für stille Arbeit</h2>
-          <p class="note">Jede Stunde dauert 50 Minuten und hat ein eigenes Arbeitsblatt. Das Stundenbild selbst kannst du ebenfalls ausdrucken.</p>
+          <p class="note">Jede Stunde dauert 50 Minuten und hat ein eigenes Arbeitsblatt. Das Stundenbild selbst kannst du ebenfalls ausdrucken. Ohne Schreiblinien schreiben die Kinder ins Heft oder frei.</p>
           <div class="lesson-pick" id="lessonPick"></div>
           <div class="ws-grid">
             <div class="ctrl" id="lessonCtrl">
               <div id="lessonInfo" class="lesson-info"></div>
               <div class="field" id="lsGoalF"><label class="lbl" for="lsGoal">Ziel</label><select id="lsGoal"></select></div>
+              <div class="field" id="lsDataF" hidden><label class="lbl" for="lsData">Umfrage</label><select id="lsData"></select></div>
               <label class="check" id="lsSolF"><input type="checkbox" id="lsSol"> Lösung eintragen</label>
+              <label class="check" id="lsMerkF" hidden><input type="checkbox" id="lsMerk" checked> Merktext-Kasten auf dem Plan</label>
+              <label class="check" id="lsCardsF" hidden><input type="checkbox" id="lsCards"> Merktext-Karten zum Einkleben dazu (3 pro A4)</label>
+              <label class="check" id="lsLinesF"><input type="checkbox" id="lsLines" checked> Schreiblinien</label>
               <label class="check"><input type="checkbox" id="lsName" checked> Name &amp; Datum</label>
-              <div class="field"><span class="lbl">Arbeitsblatt</span>
+              <div class="field"><span class="lbl" id="lsSheetLbl">Arbeitsblatt</span>
                 <div class="bar"><button class="btn primary" type="button" id="lsPrint" hidden>Drucken</button><button class="btn primary" type="button" id="lsSave">Speichern</button></div></div>
               <div class="field"><span class="lbl">Stundenbild (für dich)</span>
                 <div class="bar"><button class="btn" type="button" id="lpPrint" hidden>Drucken</button><button class="btn" type="button" id="lpSave">Speichern</button></div></div>
@@ -1303,10 +1345,11 @@ $("#saveBtn").addEventListener("click",()=>{const {doc,fname}=buildDoc();saveDoc
 /* ================= QR-Code ================= */
 const PAGES_URL="https://haro2204.github.io/Freiday-Werkstatt/";
 let qrCount=6;
-function qrHash(){const v=$("#qrTarget").value;return v==="schueler-wf"?`schueler-wf-${S.wfGoal}`:(v==="schueler-kreuz"||v==="schueler-wort"||v==="schueler-lesen")?`${v}-${S.goal}`:v;}
+function qrHash(){const v=$("#qrTarget").value;return v==="schueler-wf"?`schueler-wf-${S.wfGoal}`:(v==="schueler-kreuz"||v==="schueler-wort"||v==="schueler-lesen"||v==="schueler-merk")?`${v}-${S.goal}`:v;}
 function qrLink(){return PAGES_URL+"#"+qrHash();}
 function qrLabel(){
   const v=$("#qrTarget").value;
+  if(v==="schueler-merk") return `Merktext – Ziel ${S.goal}: ${goal(S.goal).name}`;
   if(v==="schueler-lesen") return `Lesetext – Ziel ${S.goal}: ${goal(S.goal).name}`;
   if(v==="schueler-kreuz"||v==="schueler-wort") return `${v==="schueler-kreuz"?"Kreuzworträtsel":"Wortsuche"} – Ziel ${S.goal}: ${goal(S.goal).name}`;
   if(v==="schueler-bild") return "Bilder-Quiz";
@@ -1807,28 +1850,88 @@ const L={
 
 /* Lesetext am Bildschirm, mit Vorlesen */
 let speaking=false;
+const RD={view:"lesen"};
+const merkPlain=n=>{const m=M[n];return `Ziel ${n}: ${goal(n).name}. Das bedeutet es: ${m[0]} Warum ist es wichtig? ${m[1]} Das kann ich tun: ${m[2].join(", ")}.`;};
+function merkScreen(g){const m=M[g.n];return `<div class="merk-s"><h3><img src="${ICON[g.n]}" alt="">Ziel ${g.n}: ${esc(g.name)}</h3>
+  <div class="l">Das bedeutet es:</div><div class="t">${esc(m[0])}</div>
+  <div class="l">Warum ist es wichtig?</div><div class="t">${esc(m[1])}</div>
+  <div class="l">Das kann ich tun:</div><div class="t">${m[2].map(x=>"– "+esc(x)).join("<br>")}</div></div>`;}
 function renderRead(){
   const g=goal(S.goal);
+  const merk=RD.view==="merk", text=merk?merkPlain(g.n):L[g.n];
   const words=L[g.n].split(" ");
-  $("#readCard").innerHTML=`<div class="rc-head"><div style="display:flex;gap:14px;align-items:center"><img class="rc-img" src="${ICON[g.n]}" alt=""><div><span class="lbl">Lesetext · Ziel ${g.n}</span><h2>${esc(g.name)}</h2></div></div>
+  $("#readCard").innerHTML=`<div class="rc-head"><div style="display:flex;gap:14px;align-items:center"><img class="rc-img" src="${ICON[g.n]}" alt=""><div><span class="lbl">${merk?"Merktext":"Lesetext"} · Ziel ${g.n}</span><h2>${esc(g.name)}</h2></div></div>
     <div class="bar"><button class="btn sun" type="button" id="readBtn">🔊 Vorlesen</button><select class="btn" id="readGoal" aria-label="Ziel">${G.map(x=>`<option value="${x.n}"${x.n===g.n?" selected":""}>${x.n} – ${esc(x.name)}</option>`).join("")}</select></div></div>
-    <p class="read-text" id="readText">${words.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(" ")}</p>
-    <p class="note" id="readNote">Tipp: Kopfhörer aufsetzen und „Vorlesen“ drücken. Danach kannst du die Aufgaben auf dem Arbeitsblatt lösen.</p>
+    <div class="seg" id="readView" style="align-self:flex-start"><button type="button" data-v="lesen" aria-pressed="${!merk}">Lesetext</button><button type="button" data-v="merk" aria-pressed="${merk}">Merktext zum Abschreiben</button></div>
+    ${merk?merkScreen(g):`<p class="read-text" id="readText">${words.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(" ")}</p>`}
+    <p class="note" id="readNote">${merk?"Schreib die Überschrift und den Merktext ordentlich in dein Heft ab. Zeichne das Ziel-Bild daneben.":"Tipp: Kopfhörer aufsetzen und „Vorlesen“ drücken. Danach kannst du die Aufgaben auf dem Arbeitsblatt lösen."}</p>
     <div class="bar"><button class="btn" type="button" id="readQuiz">Jetzt üben: Wahr oder falsch?</button><button class="btn" type="button" id="readWord">Wortsuche zu diesem Ziel</button></div>`;
   const canSpeak="speechSynthesis" in window;
   if(!canSpeak){$("#readBtn").hidden=true;$("#readNote").textContent="Lies den Text in Ruhe durch. Danach kannst du die Aufgaben auf dem Arbeitsblatt lösen.";}
   $("#readBtn").onclick=()=>{
     if(speaking){speechSynthesis.cancel();speaking=false;$("#readBtn").textContent="🔊 Vorlesen";return;}
-    const u=new SpeechSynthesisUtterance(L[g.n]); u.lang="de-AT"; u.rate=.9;
+    const u=new SpeechSynthesisUtterance(text); u.lang="de-AT"; u.rate=.9;
     const v=speechSynthesis.getVoices().find(x=>/^de/i.test(x.lang)); if(v) u.voice=v;
     const starts=[];let pos=0;words.forEach(w=>{starts.push(pos);pos+=w.length+1;});
-    u.onboundary=e=>{const i=starts.findLastIndex(s=>s<=e.charIndex);document.querySelectorAll("#readText .w-on").forEach(x=>x.classList.remove("w-on"));document.querySelector(`#readText [data-i="${i}"]`)?.classList.add("w-on");};
+    u.onboundary=e=>{if(merk)return;const i=starts.findLastIndex(s=>s<=e.charIndex);document.querySelectorAll("#readText .w-on").forEach(x=>x.classList.remove("w-on"));document.querySelector(`#readText [data-i="${i}"]`)?.classList.add("w-on");};
     u.onend=u.onerror=()=>{speaking=false;$("#readBtn").textContent="🔊 Vorlesen";document.querySelectorAll("#readText .w-on").forEach(x=>x.classList.remove("w-on"));};
     speechSynthesis.cancel(); speechSynthesis.speak(u); speaking=true; $("#readBtn").textContent="⏹ Stopp";
   };
+  $("#readView").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(speaking){speechSynthesis.cancel();speaking=false;}RD.view=b.dataset.v;renderRead();};
   $("#readGoal").onchange=()=>{if(speaking){speechSynthesis.cancel();speaking=false;}S.goal=S.wfGoal=+$("#readGoal").value;renderAll();};
   $("#readQuiz").onclick=()=>{S.wfGoal=S.goal;$("#wfGoal").value=S.goal;setMode("wf");buildQuiz();setTab("uebungen");};
   $("#readWord").onclick=()=>{RZ.type="wort";newPuzzle();setTab("raetsel");};
+}
+
+/* Merktexte: [Das bedeutet es, Warum ist es wichtig, Das kann ich tun] */
+const M={
+1:["Alle Menschen sollen genug Geld für Essen, Kleidung, eine Wohnung und die Schule haben.","Wer arm ist, hat schlechtere Chancen auf Bildung und Gesundheit.",["Dinge teilen und tauschen","Gebrauchtes weitergeben statt wegwerfen","bei Sammelaktionen mithelfen"]],
+2:["Niemand auf der Welt soll hungern.","Es gibt genug Essen für alle. Aber es ist ungerecht verteilt, und viel wird weggeworfen.",["nur so viel nehmen, wie ich essen kann","Reste verwerten","regionale Lebensmittel kaufen"]],
+3:["Alle Menschen sollen gesund leben können und Hilfe bekommen, wenn sie krank sind.","Nur wer gesund ist, kann gut lernen, arbeiten und spielen.",["mich viel bewegen","Wasser trinken und genug schlafen","vor dem Essen die Hände waschen"]],
+4:["Alle Kinder sollen eine gute Schule besuchen können.","Bildung hilft, einen Beruf zu lernen und bei wichtigen Dingen mitzureden.",["anderen beim Lernen helfen","Bücher tauschen und weitergeben","neugierig bleiben und Fragen stellen"]],
+5:["Mädchen und Buben, Frauen und Männer haben die gleichen Rechte und Chancen.","Jeder Mensch soll den Beruf und das Leben wählen dürfen, das zu ihm passt.",["alle mitspielen lassen","Klischees nicht glauben","die Arbeit zu Hause fair aufteilen"]],
+6:["Alle Menschen sollen sauberes Trinkwasser und Toiletten haben.","Ohne sauberes Wasser werden Menschen krank.",["kurz duschen","beim Zähneputzen den Hahn zudrehen","tropfende Wasserhähne melden"]],
+7:["Energie soll für alle bezahlbar sein und aus Sonne, Wind und Wasser kommen.","Kohle, Erdöl und Erdgas gehen einmal aus und schaden dem Klima.",["Licht ausschalten","Geräte ganz abschalten statt Stand-by","kurz und kräftig lüften"]],
+8:["Alle Menschen sollen sichere Arbeit mit fairem Lohn haben. Kinderarbeit soll es nicht geben.","Von guter Arbeit können Familien gut leben.",["auf das Fairtrade-Siegel achten","Kleidung lange tragen","die Arbeit anderer wertschätzen"]],
+9:["Neue Ideen, gute Straßen, Radwege und Internet sollen das Leben für alle besser machen.","Gute Erfindungen lösen Probleme und sparen Rohstoffe.",["Dinge reparieren statt wegwerfen","eigene Ideen ausprobieren","sicher mit dem Rad fahren"]],
+10:["Alle Menschen sollen dazugehören – egal woher sie kommen oder ob sie eine Behinderung haben.","Alle haben die gleichen Rechte und sollen die gleichen Chancen bekommen.",["niemanden ausschließen","neue Kinder willkommen heißen","auf Hindernisse für andere achten"]],
+11:["Städte und Gemeinden sollen sicher, grün und lebenswert für alle sein.","Immer mehr Menschen auf der Welt leben in Städten.",["zu Fuß gehen, Rad oder Öffis fahren","Müll nicht liegen lassen","Ideen an die Gemeinde schicken"]],
+12:["Wir sollen so einkaufen und leben, dass wenig Müll entsteht und die Erde geschont wird.","Für alles, was wir kaufen, braucht man Rohstoffe, Wasser und Energie.",["überlegen: Brauche ich das wirklich?","Müll richtig trennen","reparieren, tauschen, gebraucht kaufen"]],
+13:["Wir sollen weniger Treibhausgase ausstoßen, damit sich die Erde nicht weiter erwärmt.","Die Erwärmung bringt mehr Hitze, mehr Unwetter und schmelzende Gletscher.",["zu Fuß gehen oder Rad fahren","Energie sparen","Bäume und Pflanzen schützen"]],
+14:["Meere, Seen und Flüsse sollen sauber bleiben, damit Tiere und Pflanzen dort leben können.","Plastik und Müll im Wasser gefährden Fische, Wale und Korallen.",["weniger Plastik verwenden","Müll nie in die Natur werfen","Flussufer sauber halten"]],
+15:["Wälder, Wiesen und Tiere an Land sollen geschützt werden.","Alles hängt zusammen: Ohne Insekten gibt es weniger Obst.",["Blumenwiesen statt kurzem Rasen","ein Insektenhotel bauen","Tiere in der Natur nicht stören"]],
+16:["Menschen sollen friedlich zusammenleben und Streit fair lösen.","Nur im Frieden können alle sicher leben und lernen.",["zuhören und ausreden lassen","Streit ohne Gewalt lösen","die Kinderrechte kennen"]],
+17:["Die Ziele schafft niemand allein. Alle müssen zusammenarbeiten.","Gemeinsam kann man viel mehr bewegen als allein.",["im Team arbeiten","Wissen und Ideen teilen","Partner für Projekte suchen"]]
+};
+/* Merktext-Kasten fürs Papier */
+function merkBox(g,opt={}){
+  const m=M[g.n];
+  return `<div class="merk" style="${opt.style||""}"><div class="merk-h"><span class="merk-tag">Merktext</span>${opt.icon===false?"":gImgP(g,11)}<b>Ziel ${g.n}: ${esc(g.name)}</b></div>
+    <div class="merk-l">Das bedeutet es:</div><div class="merk-t">${esc(m[0])}</div>
+    <div class="merk-l">Warum ist es wichtig?</div><div class="merk-t">${esc(m[1])}</div>
+    <div class="merk-l">Das kann ich tun:</div><div class="merk-t">${m[2].map(x=>`– ${esc(x)}`).join("<br>")}</div></div>`;
+}
+/* Umfragen für „Diagramm lesen“ (erfundene Klasse mit 25 Kindern) */
+const DIAG={
+ schulweg:{t:"Unser Schulweg",goal:11,intro:"In einer Klasse mit 25 Kindern wurde gefragt: Wie kommst du meistens zur Schule?",axis:"Kinder",bars:[["zu Fuß",7],["Rad",5],["Bus",9],["Auto",4]],
+  q:[["Wie viele Kinder fahren mit dem Bus?","9"],["Wie viele Kinder kommen mit dem Auto?","4"],["Wie viele Kinder kommen zu Fuß oder mit dem Rad?","12"],["Wie viele Kinder fahren mehr mit dem Bus als mit dem Auto?","5"],["Wie viele Kinder kommen klimafreundlich (also nicht mit dem Auto)?","21"]]},
+ muell:{t:"Müll in der Schule",goal:12,intro:"Eine Schule hat eine Woche lang jeden Tag ihren Restmüll gewogen.",axis:"Kilogramm",bars:[["Mo",6],["Di",4],["Mi",5],["Do",3],["Fr",2]],
+  q:[["An welchem Tag gab es am meisten Restmüll?","Montag"],["Wie viele Kilogramm waren es am Mittwoch?","5"],["Wie viele Kilogramm waren es in der ganzen Woche?","20"],["Um wie viele Kilogramm war es am Freitag weniger als am Montag?","4"],["Was könnte die Schule tun, damit es weniger Müll wird?","(eigene Antwort)"]]},
+ trinken:{t:"Wasser trinken",goal:3,intro:"In einer Klasse mit 25 Kindern wurde gefragt: Wie viele Gläser Wasser trinkst du an einem Schultag?",axis:"Kinder",bars:[["1 Glas",3],["2 Gläser",6],["3 Gläser",8],["4 Gläser",5],["5 Gläser",3]],
+  q:[["Wie viele Kinder trinken 3 Gläser?","8"],["Wie viele Kinder trinken nur 1 Glas?","3"],["Wie viele Kinder trinken weniger als 3 Gläser?","9"],["Wie viele Kinder trinken 4 oder 5 Gläser?","8"],["Wie viele Kinder wurden insgesamt gefragt?","25"]]},
+ ziel:{t:"Unser Lieblingsziel",goal:17,intro:"In einer Klasse mit 25 Kindern hat jedes Kind für das Ziel gestimmt, das ihm am wichtigsten ist.",axis:"Stimmen",bars:[["Ziel 13",8,13],["Ziel 14",6,14],["Ziel 15",5,15],["Ziel 3",4,3],["Ziel 1",2,1]],
+  q:[["Welches Ziel hat die meisten Stimmen bekommen?","Ziel 13 Klimaschutz"],["Wie viele Stimmen bekam Ziel 14?","6"],["Wie viele Stimmen bekamen Ziel 15 und Ziel 3 zusammen?","9"],["Wie viele Stimmen hat Ziel 1 weniger als Ziel 13?","6"],["Wie viele Kinder haben abgestimmt?","25"]]}
+};
+/* Säulendiagramm als SVG (Maßstab 0–10, Einheit mm) */
+function diagSVG(d){
+  const W0=170,H0=78,x0=16,y0=6,ch=56,cw=W0-x0-6,max=10,n=d.bars.length,slot=cw/n,bw=Math.min(22,slot*.55);
+  let s=`<svg viewBox="0 0 ${W0} ${H0}" style="width:100%;height:auto;display:block" font-family="Atkinson Hyperlegible,Arial,sans-serif">`;
+  for(let v=0;v<=max;v++){const y=y0+ch-ch*v/max;s+=`<line x1="${x0}" x2="${x0+cw}" y1="${y}" y2="${y}" stroke="${v===0?"#222":"#c8c8c8"}" stroke-width="${v===0?.5:.25}"/>`;if(v%2===0)s+=`<text x="${x0-2}" y="${y+1.2}" font-size="3.4" text-anchor="end" fill="#333">${v}</text>`;}
+  s+=`<line x1="${x0}" x2="${x0}" y1="${y0}" y2="${y0+ch}" stroke="#222" stroke-width=".5"/><text x="${x0-12}" y="${y0-2}" font-size="3.2" fill="#333">${esc(d.axis)}</text>`;
+  d.bars.forEach((b,i)=>{const h=ch*b[1]/max,x=x0+slot*i+(slot-bw)/2,c=b[2]?goal(b[2]).c:goal(d.goal).c;
+    s+=`<rect x="${x}" y="${y0+ch-h}" width="${bw}" height="${h}" fill="${c}"/><text x="${x+bw/2}" y="${y0+ch+5}" font-size="3.6" text-anchor="middle" fill="#222">${esc(b[0])}</text>`;
+    if(b[2]) s+=`<image href="${ICON[b[2]]}" x="${x+bw/2-4.5}" y="${y0+ch+7}" width="9" height="9"/>`;});
+  return s+`</svg>`;
 }
 
 /* Stundenbilder */
@@ -1838,6 +1941,41 @@ const LESSONS=[
   mat:"Arbeitsblatt, Stifte; für Kinder, die Unterstützung brauchen: iPad mit Kopfhörern (Lesetext mit Vorlesefunktion)",
   flow:[["0–5","Einstieg: Ziel an die Tafel schreiben, Arbeitsblatt austeilen, Auftrag kurz erklären. Ab jetzt Flüsterstille."],["5–40","Stillarbeit: Text zweimal lesen, drei wichtige Wörter unterstreichen, Aufgaben 1 bis 4 lösen."],["40–50","Abschluss: Partnerkontrolle mit dem Lösungsblatt, zwei bis drei Kinder lesen ihre Ideen aus Aufgabe 3 vor."]],
   diff:["Text am iPad vorlesen lassen (QR-Code „Lesetext“ in den Online-Übungen)","Schneller fertig: Bonusfrage oder Wortsuche zum Ziel","Mehr Unterstützung: nur Aufgaben 1 und 2"]},
+ {id:"merktext",t:"Merktext & Heftseite",k:"Merktext ins Heft abschreiben und eigene Gedanken ergänzen",goal:true,dig:"merk",
+  aim:"Die Kinder legen eine ordentliche Heftseite zu einem Ziel an und formulieren das Wichtigste in eigenen Worten.",
+  mat:"Arbeitsblatt, Heft, Lineal, Buntstifte; optional Merktext-Karten zum Einkleben",
+  flow:[["0–5","Einstieg: Ziel-Bild zeigen. Gemeinsam besprechen, wie eine schöne Heftseite aussieht: Überschrift, Merktext, Bild."],["5–40","Stillarbeit: Überschrift und Merktext ins Heft schreiben, das Ziel-Bild abzeichnen, dann die Aufgaben auf dem Blatt lösen."],["40–50","Abschluss: Heftseiten nebeneinander legen und still anschauen. Zwei Kinder lesen ihren eigenen Tipp vor."]],
+  diff:["Mehr Unterstützung: Merktext-Karte einkleben statt abschreiben","Schneller fertig: Lesetext zum Ziel lesen oder Elfchen schreiben","Am iPad: Merktext auf dem Bildschirm, Aufgaben digital ausfüllen"]},
+ {id:"plan",t:"Stillarbeits-Plan",k:"Aufträge zum Abhaken – mit QR-Codes zu iPad-Übungen und Videos",goal:true,
+  aim:"Die Kinder arbeiten selbstständig einen Plan mit Pflicht- und Wahlaufträgen zu einem Ziel ab.",
+  mat:"Stillarbeits-Plan, Heft, iPad mit Kopfhörern, Arbeitsblätter aus der Werkstatt (je nach Plan)",
+  flow:[["0–5","Einstieg: Plan austeilen und erklären: Erst die Pflichtaufträge (P), dann die Wahlaufträge (W). Erledigtes selbst abhaken."],["5–45","Stillarbeit nach Plan. Die Lehrkraft kontrolliert zwischendurch und hakt in der letzten Spalte ab."],["45–50","Abschluss: Plan in die Mappe legen. Wer noch nicht fertig ist, arbeitet in der nächsten Stunde weiter."]],
+  diff:["Plan nach Bedarf ändern: Aufträge löschen, ergänzen oder als Wahl markieren","Eigene Erklärvideos per Link einfügen – sie erscheinen als QR-Code","Mehr Unterstützung: nur die Pflichtaufträge"]},
+ {id:"abc",t:"Mein Ziel-ABC",k:"Zu möglichst vielen Buchstaben ein Wort zum Ziel finden",goal:true,free:true,dig:"abc",
+  aim:"Die Kinder aktivieren ihr Wissen zu einem Ziel und erweitern ihren Wortschatz.",
+  mat:"Arbeitsblatt, Stifte; Lesetext oder Merktext als Hilfe",
+  flow:[["0–5","Einstieg: Gemeinsam ein Beispiel finden, z. B. „K wie Klima“."],["5–40","Stillarbeit: Zu möglichst vielen Buchstaben ein passendes Wort finden. Q, X und Y dürfen frei bleiben."],["40–50","Abschluss: Jedes Kind nennt sein bestes Wort. Neue Wörter kommen auf ein Klassenplakat."]],
+  diff:["Mehr Unterstützung: Lesetext oder Merktext als Wörterquelle nutzen","Schneller fertig: Mit drei Wörtern einen Satz bilden"]},
+ {id:"elfchen",t:"Elfchen-Gedicht",k:"Ein Gedicht aus genau elf Wörtern schreiben",goal:true,free:true,dig:"elfchen",
+  aim:"Die Kinder drücken ihre Gedanken zu einem Ziel kurz und kreativ in Gedichtform aus.",
+  mat:"Arbeitsblatt, Stifte, Buntstifte",
+  flow:[["0–5","Einstieg: Das Beispiel-Elfchen vorlesen und die Wörter jeder Zeile zählen."],["5–40","Stillarbeit: Zwei eigene Elfchen schreiben, das schönere verzieren und eine Zeichnung dazu machen."],["40–50","Abschluss: Freiwillige lesen ihr Elfchen vor. Die Elfchen kommen an die Pinnwand."]],
+  diff:["Mehr Unterstützung: Wörter aus dem Merktext verwenden","Schneller fertig: ein Elfchen zu einem zweiten Ziel"]},
+ {id:"zeitung",t:"Zeitungsbericht",k:"Einen Bericht für die Freiday-Zeitung schreiben",goal:true,free:true,dig:"zeitung",
+  aim:"Die Kinder berichten sachlich über ein Projekt und beantworten dabei die W-Fragen.",
+  mat:"Arbeitsblatt, Stifte; Logbuch oder Projektsteckbrief als Gedächtnisstütze",
+  flow:[["0–5","Einstieg: Die W-Fragen an die Tafel schreiben: Wer? Was? Wann? Wo? Wie? Warum?"],["5–40","Stillarbeit: Notizen zu den W-Fragen machen, Schlagzeile finden, Bericht schreiben, ein Foto zeichnen."],["40–50","Abschluss: Die Berichte werden zur Klassenzeitung zusammengestellt oder auf der Schulhomepage veröffentlicht."]],
+  diff:["Mehr Unterstützung: nur die W-Fragen beantworten","Schneller fertig: ein Interview mit einer Person aus dem Team erfinden"]},
+ {id:"diagramm",t:"Diagramm lesen",k:"Eine Umfrage im Säulendiagramm auswerten",goal:false,sol:true,data:true,
+  aim:"Die Kinder lesen Werte aus einem Säulendiagramm ab, rechnen damit und ziehen Schlüsse für ein Ziel.",
+  mat:"Arbeitsblatt, Lineal, Bleistift, Buntstifte",
+  flow:[["0–5","Einstieg: Kurz klären, wie man ein Säulendiagramm liest – mit dem Lineal von der Säule zur Zahl."],["5–35","Stillarbeit: Fragen zum Diagramm beantworten."],["35–50","Eigene Umfrage: In der Klasse oder Familie eine Frage stellen und ein eigenes Diagramm zeichnen."]],
+  diff:["Mehr Unterstützung: zuerst die Werte aller Säulen in die Tabelle schreiben","Schneller fertig: eine eigene Frage zum Diagramm erfinden"]},
+ {id:"slogan",t:"Slogan & Werbeplakat",k:"Mit einem Slogan Werbung für ein Ziel machen",goal:true,free:true,dig:"slogan",
+  aim:"Die Kinder überlegen, wie man andere für ein Ziel gewinnt, und gestalten ein Werbeplakat.",
+  mat:"Arbeitsblatt, Buntstifte; optional A3-Papier für das fertige Plakat",
+  flow:[["0–5","Einstieg: Bekannte Werbesprüche sammeln. Was macht einen Slogan gut? Kurz, einprägsam, vielleicht gereimt."],["5–40","Stillarbeit: Slogan-Ideen sammeln, den besten auswählen, Plakat entwerfen."],["40–50","Abschluss: Slogans vorlesen, die Klasse wählt die drei besten für den Schulgang."]],
+  diff:["Mehr Unterstützung: einen der Beispiel-Slogans abwandeln","Schneller fertig: Plakat auf A3 übertragen"]},
  {id:"plakat",t:"Mein Ziel-Plakat",k:"Ein Mini-Plakat zu einem selbst gewählten Ziel gestalten",goal:true,free:true,
   aim:"Die Kinder fassen ein Ziel in eigenen Worten zusammen und gestalten es übersichtlich.",
   mat:"Arbeitsblatt, Buntstifte; Lesetexte (ausgedruckt oder am iPad)",
@@ -1884,6 +2022,62 @@ function lessonSheet(){
       <div class="row grow">${BOX("3 · Was kannst du selbst tun?","Schreibe zwei Ideen auf.",`<div class="lines s grow"></div>`)}${BOX("4 · Zeichne","So sieht es aus, wenn das Ziel erreicht ist.","")}</div>
       ${BOX("Bonus · Forscherfrage",esc(gg.f[0]),lines(13,""))}
       <div class="foot"><span>Freiday · Stillarbeit</span><span>${sol?"Lösung":"Ziel "+gg.n}</span></div></div>`;}
+  case "merktext":{
+    const sheet=`<div class="ws">${wsHead("Merktext &amp; Heftseite","Lege eine schöne Heftseite an. Arbeite leise und ordentlich.",gg,nd)}
+      ${BOX("So gehst du vor","",`<div style="font-size:10.5pt;line-height:1.55">1. Schreib die Überschrift <b>„Ziel ${gg.n}: ${esc(gg.name)}“</b> in dein Heft und unterstreiche sie.<br>2. Schreib den Merktext unten ordentlich ab.<br>3. Zeichne das Ziel-Bild daneben.<br>4. Löse dann die Aufgaben A bis C auf diesem Blatt.</div>`)}
+      ${BOX("A · Erkläre das Ziel in einem Satz","Mit eigenen Worten – nicht abschreiben!",lines(17))}
+      ${BOX("B · Welcher Tipp gefällt dir am besten? Warum?","",lines(17))}
+      ${BOX("C · Mein eigener Tipp","Was kannst du noch tun?",`<div class="lines grow"></div>`,"flex:1")}
+      ${merkBox(gg)}
+      <div class="foot"><span>Freiday · Stillarbeit</span><span>Merktext · Ziel ${gg.n}</span></div></div>`;
+    if(!$("#lsCards").checked) return sheet;
+    const h=((275-2*5.5)/3).toFixed(1)+"mm";
+    const card=`<div class="ws part" style="height:${h};justify-content:center">${merkBox(gg,{style:"flex:1"})}</div>`;
+    return [sheet,[card,card,card].join(`<div class="cut"></div>`)];}
+  case "abc":{
+    const cells=[...AZ].map(c=>`<div style="display:flex;align-items:flex-end;gap:3mm;min-height:0"><span style="flex:none;width:8mm;height:8mm;border:1.4px solid #222;border-radius:1.5mm;display:grid;place-items:center;font:800 13pt 'Bricolage Grotesque',Arial,sans-serif">${c}</span><span style="flex:1;border-bottom:1px solid #9a9a9a;height:7mm"></span></div>`).join("");
+    return `<div class="ws">${wsHead("Mein Ziel-ABC","Finde zu möglichst vielen Buchstaben ein Wort, das zum Ziel passt.",g,nd)}${g?"":FREELINE}
+      <div style="font-size:10pt;color:#333">Beispiel: <b>K</b> wie Klima. · Q, X und Y sind schwer – sie dürfen frei bleiben.</div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(13,1fr);grid-auto-flow:column;gap:1mm 8mm;min-height:0">${cells}</div>
+      ${BOX("Mein bestes Wort – und warum","",lines(15))}
+      <div class="foot"><span>Freiday · Stillarbeit</span><span>Ziel-ABC</span></div></div>`;}
+  case "elfchen":{
+    const steps=[[1,"ein Ding oder eine Farbe"],[2,"Wie ist es? Was macht es?"],[3,"Wo ist es? Wie ist es genau?"],[4,"Was denkst oder fühlst du?"],[1,"ein Schlusswort"]];
+    const tpl=n=>BOX("Mein "+n+". Elfchen","",`<div style="display:flex;flex-direction:column;align-items:center;gap:5mm;padding:2mm 0">${steps.map(s=>`<div style="width:${[30,52,72,92,30][steps.indexOf(s)]}%;border-bottom:1px solid #555;height:8mm"></div>`).join("")}</div>`);
+    return `<div class="ws">${wsHead("Elfchen-Gedicht","Ein Elfchen hat genau 11 Wörter in 5 Zeilen.",g,nd)}${g?"":FREELINE}
+      <div class="row" style="flex:none">${BOX("So ist ein Elfchen aufgebaut","",`<table class="t plan"><tr><th style="width:18%">Zeile</th><th style="width:18%">Wörter</th><th>Was schreibst du?</th></tr>${steps.map((s,i)=>`<tr><td><b>${i+1}</b></td><td>${s[0]}</td><td>${s[1]}</td></tr>`).join("")}</table>`,"flex:1.4")}
+        ${BOX("Beispiel","",`<div style="text-align:center;font-size:12pt;line-height:1.7;font-style:italic;padding-top:1mm">Blau<br>Wasser glitzert<br>im kleinen Bach<br>ich möchte es schützen<br>Leben</div>`)}</div>
+      <div class="row" style="flex:none">${tpl(1)}${tpl(2)}</div>
+      ${BOX("Meine Zeichnung zum schöneren Elfchen","","","flex:1")}
+      <div class="foot"><span>Freiday · Stillarbeit</span><span>Elfchen</span></div></div>`;}
+  case "zeitung":
+    return `<div class="ws">${wsHead("Zeitungsbericht","Schreib einen Bericht über ein Freiday-Projekt – deines oder ein ausgedachtes.",g,nd)}
+      ${BOX("1 · Notizen zu den W-Fragen","",`<table class="t">${["Wer?","Was?","Wann?","Wo?","Wie?","Warum?"].map(w=>`<tr style="height:8mm"><td style="width:16%"><b>${w}</b></td><td></td></tr>`).join("")}</table>`)}
+      <div style="flex:1;border:1.4px solid #222;border-radius:2mm;padding:3mm;display:flex;flex-direction:column;gap:2mm;min-height:0">
+        <div style="border-top:3px solid #111;border-bottom:1px solid #111;padding:1.5mm 0;display:flex;justify-content:space-between;align-items:baseline;gap:4mm"><span style="font:800 20pt 'Bricolage Grotesque',Arial,sans-serif">Die Freiday-Zeitung</span><span style="font-size:9pt">Ausgabe vom ____________</span></div>
+        <div style="display:flex;gap:2mm;align-items:flex-end"><b style="font-size:10pt;flex:none">Schlagzeile:</b><div style="flex:1;border-bottom:1.2px solid #555;height:9mm"></div></div>
+        <div class="row grow">${BOX("2 · Mein Bericht","",`<div class="lines grow"></div>`,"flex:1.6")}
+          <div style="flex:1;display:flex;flex-direction:column;gap:2mm;min-width:0"><div style="flex:1;border:1.2px dashed #555;border-radius:2mm;display:grid;place-items:center;color:#999;font-size:9pt">Foto (zeichnen)</div><div style="font-size:9pt">Bildunterschrift:</div><div class="lines s" style="min-height:13mm"></div></div></div>
+      </div>
+      <div style="font-size:9.5pt;color:#333"><b>Tipp:</b> Ein Bericht ist sachlich. Schreib, was passiert ist, in der Vergangenheit: „Wir haben … gebaut.“</div>
+      <div class="foot"><span>Freiday · Stillarbeit</span><span>Zeitungsbericht</span></div></div>`;
+  case "diagramm":{
+    const d=DIAG[$("#lsData").value]||DIAG.schulweg, dg=goal(d.goal);
+    return `<div class="ws">${wsHead("Diagramm lesen: "+esc(d.t),"Lies die Werte mit dem Lineal ab.",dg,nd)}
+      ${BOX("Die Umfrage","",`<div style="font-size:11pt;margin-bottom:1mm">${esc(d.intro)}</div>${diagSVG(d)}`)}
+      ${BOX("Beantworte die Fragen","",`<table class="t">${d.q.map((q,i)=>`<tr style="height:9mm"><td style="width:66%">${i+1}. ${esc(q[0])}</td><td style="font-weight:700;color:#1f3fa8">${sol?esc(q[1]):""}</td></tr>`).join("")}</table>`)}
+      <div class="row grow">${BOX("Meine eigene Umfrage","Frage:",`<div class="lines s" style="min-height:6.5mm"></div><table class="t" style="margin-top:2mm"><tr><th>Antwort</th><th>Striche</th><th style="width:18%">Anzahl</th></tr>${"<tr style='height:7.5mm'><td></td><td></td><td></td></tr>".repeat(4)}</table>`)}
+        ${BOX("Mein Diagramm","",`<div style="flex:1;background-image:linear-gradient(#ccc .2mm,transparent .2mm),linear-gradient(90deg,#ccc .2mm,transparent .2mm);background-size:5mm 5mm;border:1px solid #999;min-height:20mm"></div>`)}</div>
+      <div class="foot"><span>Freiday · Stillarbeit</span><span>${sol?"Lösung":"Diagramm lesen"}</span></div></div>`;}
+  case "slogan":
+    return `<div class="ws">${wsHead("Slogan &amp; Werbeplakat","Mach Werbung für ein Ziel. Ein guter Slogan ist kurz, einprägsam und reimt sich vielleicht.",g,nd)}${g?"":FREELINE}
+      ${BOX("Beispiele","",`<div style="font-size:10.5pt;font-style:italic">„Licht aus, wenn du gehst!“ · „Rad statt Auto – deine Beine danken es dir!“ · „Mehrweg ist mein Weg.“</div>`)}
+      <div class="row" style="flex:none">${BOX("Für wen ist dein Plakat?","",lines(13))}${BOX("Was sollen die Leute tun?","",lines(13))}</div>
+      ${BOX("Meine Slogan-Ideen","",`<div style="display:flex;flex-direction:column;gap:1mm">${[1,2,3].map(n=>`<div style="display:flex;gap:2mm;align-items:flex-end"><b>${n}</b><div class="lines" style="flex:1;min-height:8mm"></div></div>`).join("")}</div>`)}
+      ${BOX("Mein bester Slogan","",`<div class="pre" style="min-height:9mm"></div>`)}
+      ${BOX("Mein Plakat-Entwurf","Zeichne mit Bleistift vor, dann male es an.","","flex:1")}
+      <div class="foot"><span>Freiday · Stillarbeit</span><span>Slogan &amp; Werbeplakat</span></div></div>`;
+  case "plan": return planPages(gg,nd);
   case "plakat":
     return `<div class="ws">${wsHead("Mein Ziel-Plakat","Gestalte ein Plakat zu einem Ziel. Schreib in deinen eigenen Worten.",g,nd)}
       ${g?"":`<div class="row" style="flex:none;font-size:11pt;gap:4mm"><span>Mein Ziel: Nr. <span style="display:inline-block;border-bottom:1px solid #555;width:14mm"></span></span><span style="flex:1">Name: <span style="display:inline-block;border-bottom:1px solid #555;width:90mm"></span></span></div>`}
@@ -1932,27 +2126,111 @@ function lessonPlanSheet(){
     ${BOX("Meine Notizen","",`<div class="lines grow"></div>`,"flex:1")}
     <div class="foot"><span>Freiday-Werkstatt</span><span>Stundenbild</span></div></div>`;
 }
+const FREELINE=`<div class="row" style="flex:none;font-size:11pt;gap:4mm"><span>Mein Ziel: Nr. <span style="display:inline-block;border-bottom:1px solid #555;width:14mm"></span></span><span style="flex:1">Name des Ziels: <span style="display:inline-block;border-bottom:1px solid #555;width:78mm"></span></span></div>`;
+
+/* ---------- Stillarbeits-Plan (bearbeitbar, pro Ziel gespeichert) ---------- */
+const planKey=n=>"fd-plan-"+n;
+function planDefault(n){
+  const g=goal(n), b=PAGES_URL;
+  return [
+    {k:"P",t:`Schreib die Überschrift „Ziel ${n}: ${g.name}“ in dein Heft und unterstreiche sie.`,l:""},
+    {k:"P",t:"Schreib den Merktext (unten auf diesem Plan) ordentlich in dein Heft ab.",l:""},
+    {k:"P",t:"Zeichne das Ziel-Bild neben den Merktext.",l:""},
+    {k:"P",t:"Lies den Lesetext. Am iPad kannst du ihn dir vorlesen lassen.",l:b+"#schueler-lesen-"+n},
+    {k:"P",t:"Löse das Arbeitsblatt „Lesen & verstehen“.",l:""},
+    {k:"W",t:"Wortsuche am iPad",l:b+"#schueler-wort-"+n},
+    {k:"W",t:"Bilder-Quiz am iPad: Erkennst du alle 17 Ziele?",l:b+"#schueler-bild"},
+    {k:"W",t:"Schreib ein Elfchen zum Ziel.",l:""}
+  ];
+}
+function planGet(n){try{const v=JSON.parse(localStorage.getItem(planKey(n))||"null");if(Array.isArray(v))return v;}catch(e){}return planDefault(n);}
+function planSet(n,rows){try{localStorage.setItem(planKey(n),JSON.stringify(rows));}catch(e){}}
+const planLink=l=>{l=(l||"").trim();if(!l)return "";if(/^www\./i.test(l))l="https://"+l;return /^https?:\/\/\S+$/i.test(l)?l:"";};
+function planPages(g,nd){
+  const rows=planGet(g.n), withMerk=$("#lsMerk").checked;
+  const qr=l=>{const d=document.createElement("div");const u=drawQR(d,220,l);return u?`<img src="${u}" alt="QR-Code" style="width:15mm;height:15mm;display:block;margin:auto">`:"";};
+  const anyQR=rows.some(r=>planLink(r.l));
+  const table=`<table class="t plan"><tr><th style="width:9%">Nr.</th><th>Auftrag</th>${anyQR?`<th style="width:19mm">iPad</th>`:""}<th style="width:9%;text-align:center">✓ ich</th><th style="width:12%;text-align:center">Lehrkraft</th></tr>
+    ${rows.map((r,i)=>{const l=planLink(r.l);return `<tr><td style="vertical-align:middle"><b>${i+1}</b><div style="font-size:8pt;font-weight:700;margin-top:.5mm">${r.k==="P"?"Pflicht":"Wahl"}</div></td><td style="vertical-align:middle;font-size:10.5pt;padding:2mm;${r.k==="W"?"":"font-weight:700"}">${esc(r.t)}</td>${anyQR?`<td style="padding:1mm;vertical-align:middle">${l?qr(l):""}</td>`:""}<td></td><td></td></tr>`;}).join("")}</table>`;
+  const est=rows.reduce((a,r)=>a+(planLink(r.l)?18:Math.max(11,5*Math.ceil(r.t.length/70)+6)),12);
+  const fitsMerk=est<=150;
+  const page1=`<div class="ws">${wsHead("Stillarbeits-Plan","Arbeite selbstständig und leise. Hake ab, was du erledigt hast.",g,nd)}
+    ${table}
+    <div style="font-size:9.5pt;color:#333"><b>Pflicht</b> zuerst erledigen · <b>Wahl</b>, wenn du mit allen Pflichtaufträgen fertig bist${anyQR?" · QR-Code mit dem iPad scannen":""}</div>
+    ${withMerk&&fitsMerk?`<div style="margin-top:auto">${merkBox(g)}</div>`:`<div style="flex:1"></div>`}
+    <div class="foot"><span>Freiday · Stillarbeit</span><span>Stillarbeits-Plan · Ziel ${g.n}</span></div></div>`;
+  if(!withMerk||fitsMerk) return page1;
+  const page2=`<div class="ws">${wsHead("Merktext","Schreib den Merktext ordentlich in dein Heft ab.",g,nd)}${merkBox(g)}${BOX("Platz für Notizen","",`<div class="lines grow"></div>`,"flex:1")}<div class="foot"><span>Freiday · Stillarbeit</span><span>Merktext · Ziel ${g.n}</span></div></div>`;
+  return [page1,page2];
+}
+function planEditor(n){
+  const rows=planGet(n);
+  return `<div class="plan-ed"><div class="pe-head"><b>Aufträge bearbeiten</b><span class="note">Ziel ${n} · Änderungen werden auf diesem Gerät gespeichert.</span></div>
+    <div class="pe-rows">${rows.map((r,i)=>`<div class="pe-row" data-i="${i}"><span class="pe-n">${i+1}</span>
+      <button class="pe-k" type="button" data-act="k" aria-pressed="${r.k==="P"}" title="Pflicht oder Wahl umschalten">${r.k==="P"?"Pflicht":"Wahl"}</button>
+      <div class="pe-fields"><textarea class="pe-t" data-f="t" rows="2" aria-label="Auftrag ${i+1}">${esc(r.t)}</textarea><input class="pe-l${r.l&&!planLink(r.l)?" bad":""}" data-f="l" type="text" value="${esc(r.l||"")}" placeholder="Link für QR-Code, z. B. dein YouTube-Video (optional)" aria-label="Link zu Auftrag ${i+1}"></div>
+      <div class="pe-btns"><button type="button" data-act="up" aria-label="nach oben" ${i?"":"disabled"}>↑</button><button type="button" data-act="down" aria-label="nach unten" ${i<rows.length-1?"":"disabled"}>↓</button><button type="button" data-act="del" aria-label="löschen">✕</button></div></div>`).join("")}</div>
+    <div class="bar"><button class="btn" type="button" data-act="add">+ Auftrag</button><button class="btn" type="button" data-act="addv">+ Video-Auftrag</button><button class="btn" type="button" data-act="reset">Standard wiederherstellen</button></div><div id="peConfirm"></div></div>
+    <div class="pages" id="planPages"></div>`;
+}
+let planT=null;
+function planPreview(){const g=goal(+$("#lsGoal").value||S.goal);const out=planPages(g,$("#lsName").checked);showPages($("#planPages"),(Array.isArray(out)?out:[out]).map(h=>({html:h})));}
+$("#lsPages").addEventListener("input",e=>{
+  if(LS.id!=="plan") return; const row=e.target.closest(".pe-row"); if(!row) return;
+  const n=+$("#lsGoal").value, rows=planGet(n), r=rows[+row.dataset.i]; r[e.target.dataset.f]=e.target.value; planSet(n,rows);
+  if(e.target.dataset.f==="l") e.target.classList.toggle("bad",!!e.target.value.trim()&&!planLink(e.target.value));
+  clearTimeout(planT); planT=setTimeout(planPreview,350);
+});
+$("#lsPages").addEventListener("click",e=>{
+  if(LS.id!=="plan") return; const b=e.target.closest("[data-act]"); if(!b) return;
+  const n=+$("#lsGoal").value; let rows=planGet(n); const i=+(b.closest(".pe-row")?.dataset.i??-1), a=b.dataset.act;
+  if(a==="k") rows[i].k=rows[i].k==="P"?"W":"P";
+  else if(a==="up"&&i>0) [rows[i-1],rows[i]]=[rows[i],rows[i-1]];
+  else if(a==="down"&&i<rows.length-1) [rows[i+1],rows[i]]=[rows[i],rows[i+1]];
+  else if(a==="del") rows.splice(i,1);
+  else if(a==="add") rows.push({k:"W",t:"Neuer Auftrag",l:""});
+  else if(a==="addv") rows.push({k:"P",t:"Schau dir mein Erklärvideo an.",l:""});
+  else if(a==="reset"){$("#peConfirm").innerHTML=`<div class="dg-confirm"><span>Alle Änderungen an diesem Plan verwerfen?</span><button class="btn" type="button" data-act="resetyes" style="border-color:var(--bad)">Ja, Standard wiederherstellen</button><button class="btn" type="button" data-act="resetno">Nein</button></div>`;return;}
+  else if(a==="resetyes"){try{localStorage.removeItem(planKey(n));}catch(e){}rows=planDefault(n);}
+  else if(a==="resetno"){$("#peConfirm").innerHTML="";return;}
+  planSet(n,rows); renderLessons();
+  if(a==="add"||a==="addv"){const rs=document.querySelectorAll(".pe-row");const last=rs[rs.length-1];const inp=last?.querySelector(a==="addv"?".pe-l":".pe-t");inp?.focus();inp?.select();}
+});
+
+/* ---------- Seiten für die Stillarbeit ---------- */
+function lsSheets(){
+  const out=lessonSheet(), arr=Array.isArray(out)?out:[out];
+  return $("#lsLines").checked?arr:arr.map(h=>`<div class="nolines" style="display:contents">${h}</div>`);
+}
 function renderLessons(){
   $("#lessonPick").innerHTML=LESSONS.map(l=>`<button class="lesson" type="button" data-id="${l.id}" aria-pressed="${l.id===LS.id}"><b>${esc(l.t)}</b><span>${esc(l.k)}</span></button>`).join("");
   const ls=LESSONS.find(x=>x.id===LS.id);
   $("#lessonInfo").innerHTML=`<h3>${esc(ls.t)}</h3><div>${esc(ls.aim)}</div>
     <table>${ls.flow.map(f=>`<tr><td>${f[0]} min</td><td>${esc(f[1])}</td></tr>`).join("")}</table>
-    <div><b>Material:</b> ${esc(ls.mat)}</div><div><b>Differenzierung:</b><ul>${ls.diff.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>`;
+    <div><b>Material:</b> ${esc(ls.mat)}</div><div><b>Differenzierung:</b><ul>${ls.diff.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>
+    ${ls.dig?`<div><button class="btn" type="button" id="lsDig">Dieses Blatt am iPad ausfüllen →</button></div>`:""}`;
   const sel=$("#lsGoal"), cur=sel.value||String(S.goal);
   sel.innerHTML=(ls.free?`<option value="0">Kinder wählen selbst</option>`:"")+G.map(g=>`<option value="${g.n}">${g.n} – ${esc(g.name)}</option>`).join("");
   sel.value=(cur==="0"&&!ls.free)?String(S.goal):cur;
-  $("#lsGoalF").hidden=!ls.goal; $("#lsSolF").hidden=!ls.sol;
+  $("#lsGoalF").hidden=!ls.goal; $("#lsSolF").hidden=!ls.sol; $("#lsDataF").hidden=!ls.data;
+  $("#lsMerkF").hidden=ls.id!=="plan"; $("#lsCardsF").hidden=ls.id!=="merktext";
+  $("#lsLinesF").hidden=ls.id==="plan"||ls.id==="raetsel";
+  const dig=$("#lsDig"); if(dig) dig.onclick=()=>{DG.id=ls.dig; if(+sel.value) DG.goal=+sel.value; setTab("digital");};
   const raetsel=ls.id==="raetsel";
   ["#lsSave","#lsPrint"].forEach(id=>$(id).closest(".field").hidden=raetsel);
+  $("#lsSheetLbl").textContent=ls.id==="plan"?"Plan":"Arbeitsblatt";
   if(raetsel){$("#lsPages").innerHTML=`<div class="dice"><h3>Rätsel verwenden</h3><p style="margin:0">Für diese Stunde nimmst du Kreuzworträtsel und Wortsuche aus dem Bereich „Rätsel“. Dort kannst du sie drucken oder per QR-Code aufs iPad schicken.</p><div class="bar" style="margin-top:8px"><button class="btn primary" type="button" id="goRaetsel">Zu den Rätseln</button></div></div>`;
     $("#goRaetsel").onclick=()=>{if(+sel.value){S.goal=S.wfGoal=+sel.value;renderAll();}setTab("raetsel");};return;}
-  showPages($("#lsPages"),[{html:lessonSheet()}]);
+  if(ls.id==="plan"){$("#lsPages").innerHTML=planEditor(+sel.value);planPreview();return;}
+  const pages=lsSheets();
+  showPages($("#lsPages"),pages.map(h=>({html:h})),pages.length>1?`${pages.length} Blätter A4`:"");
 }
 $("#lessonPick").addEventListener("click",e=>{const b=e.target.closest(".lesson");if(!b)return;LS.id=b.dataset.id;$("#lsSol").checked=false;renderLessons();});
-["#lsGoal","#lsSol","#lsName"].forEach(id=>$(id).addEventListener("change",renderLessons));
+["#lsGoal","#lsSol","#lsName","#lsData","#lsMerk","#lsCards","#lsLines"].forEach(id=>$(id).addEventListener("change",renderLessons));
+$("#lsData").innerHTML=Object.entries(DIAG).map(([k,d])=>`<option value="${k}">${esc(d.t)} (Ziel ${d.goal})</option>`).join("");
 function lsDoc(plan){const ls=LESSONS.find(x=>x.id===LS.id),gv=+$("#lsGoal").value;
-  const nm=(plan?"Stundenbild_":"Stillarbeit_")+ls.t+(ls.goal&&gv?"_Ziel"+gv:"")+(!plan&&$("#lsSol").checked?"_Loesung":"");
-  return {doc:makeDoc(plan?lessonPlanSheet():lessonSheet(),nm.replace(/_/g," ")),fname:fileName(nm)};}
+  const nm=(plan?"Stundenbild_":"Stillarbeit_")+ls.t+(ls.data?"_"+(DIAG[$("#lsData").value]||DIAG.schulweg).t:"")+(ls.goal&&gv?"_Ziel"+gv:"")+(!plan&&ls.sol&&$("#lsSol").checked?"_Loesung":"");
+  return {doc:makeDoc(plan?lessonPlanSheet():lsSheets(),nm.replace(/_/g," ")),fname:fileName(nm)};}
 $("#lsPrint").addEventListener("click",()=>printDoc(lsDoc(false).doc,$("#lsMsg")));
 $("#lsSave").addEventListener("click",()=>{const {doc,fname}=lsDoc(false);saveDoc(doc,fname,$("#lsMsg"));});
 $("#lpPrint").addEventListener("click",()=>printDoc(lsDoc(true).doc,$("#lsMsg")));
@@ -2186,7 +2464,32 @@ const DS=[
  {id:"check",t:"Mein Nachhaltigkeits-Check",grp:"Stillarbeit",goal:false,sub:"Denk an gestern. Sei ehrlich – niemand bewertet deine Antworten.",f:[
   {k:"tag",ty:"checkrows",l:"So war mein Tag",rows:[["Wasser","Wie lange habe ich geduscht? Habe ich den Hahn zugedreht?"],["Energie","Habe ich Licht und Geräte ausgeschaltet?"],["Müll","Was habe ich weggeworfen? Habe ich getrennt?"],["Weg","Wie bin ich in die Schule gekommen?"],["Essen","Was war in meiner Jause?"],["Miteinander","Habe ich jemandem geholfen oder etwas geteilt?"]]},
   {row:[{k:"stolz",ty:"area",l:"Darauf bin ich stolz",r:3},{k:"schwer",ty:"area",l:"Das fällt mir schwer",r:3}]},
-  {k:"vorsatz",ty:"area",l:"Mein Vorsatz für die nächsten zwei Wochen",h:"Klein und machbar!",r:3}]}
+  {k:"vorsatz",ty:"area",l:"Mein Vorsatz für die nächsten zwei Wochen",h:"Klein und machbar!",r:3}]},
+ {id:"merk",t:"Merktext & Heftseite",grp:"Stillarbeit",goal:true,sub:"Schreib die Überschrift und den Merktext in dein Heft ab. Dann löse die Aufgaben.",f:[
+  {ty:"merktext"},
+  {k:"satz",ty:"area",l:"A · Erkläre das Ziel in einem Satz",h:"Mit eigenen Worten – nicht abschreiben!",r:2},
+  {k:"tipp",ty:"area",l:"B · Welcher Tipp gefällt dir am besten? Warum?",r:3},
+  {k:"eigen",ty:"area",l:"C · Mein eigener Tipp",h:"Was kannst du noch tun?",r:2}]},
+ {id:"abc",t:"Mein Ziel-ABC",grp:"Stillarbeit",goal:true,sub:"Finde zu möglichst vielen Buchstaben ein Wort, das zum Ziel passt. Q, X und Y dürfen frei bleiben.",f:[
+  {k:"abc",ty:"abc",l:"Mein Ziel-ABC"},
+  {k:"best",ty:"area",l:"Mein bestes Wort – und warum",r:2}]},
+ {id:"elfchen",t:"Elfchen-Gedicht",grp:"Stillarbeit",goal:true,sub:"Ein Elfchen hat genau 11 Wörter in 5 Zeilen.",f:[
+  {ty:"elfinfo"},
+  {k:"e1",ty:"list",l:"Mein Elfchen",n:5,center:true,ph:["Zeile 1: 1 Wort","Zeile 2: 2 Wörter","Zeile 3: 3 Wörter","Zeile 4: 4 Wörter","Zeile 5: 1 Wort"]},
+  {k:"bild",ty:"draw",l:"Meine Zeichnung zum Elfchen"}]},
+ {id:"zeitung",t:"Zeitungsbericht",grp:"Stillarbeit",goal:true,sub:"Schreib einen Bericht über ein Freiday-Projekt. Ein Bericht ist sachlich und steht in der Vergangenheit.",f:[
+  {row:[{k:"wer",ty:"text",l:"Wer?"},{k:"was",ty:"text",l:"Was?"}]},
+  {row:[{k:"wann",ty:"text",l:"Wann?"},{k:"wo",ty:"text",l:"Wo?"}]},
+  {row:[{k:"wie",ty:"text",l:"Wie?"},{k:"warum",ty:"text",l:"Warum?"}]},
+  {k:"schlag",ty:"text",l:"Schlagzeile"},
+  {k:"bericht",ty:"area",l:"Mein Bericht",r:9},
+  {k:"foto",ty:"draw",l:"Das Foto zum Bericht",h:"Zeichne, was auf dem Foto zu sehen ist."},
+  {k:"unter",ty:"text",l:"Bildunterschrift"}]},
+ {id:"slogan",t:"Slogan & Werbeplakat",grp:"Stillarbeit",goal:true,sub:"Ein guter Slogan ist kurz, einprägsam und reimt sich vielleicht. Beispiel: „Licht aus, wenn du gehst!“",f:[
+  {row:[{k:"wen",ty:"area",l:"Für wen ist dein Plakat?",r:2},{k:"tun",ty:"area",l:"Was sollen die Leute tun?",r:2}]},
+  {k:"ideen",ty:"list",l:"Meine Slogan-Ideen",n:3},
+  {k:"best",ty:"text",l:"Mein bester Slogan"},
+  {k:"plakat",ty:"draw",l:"Mein Plakat-Entwurf",big:true}]}
 ];
 const DG={id:"logbuch",goal:13,v:{},locked:false};
 const FACES=["😀","😐","🙁"];
@@ -2202,7 +2505,10 @@ function dgField(f,ds,g){
   switch(f.ty){
    case "text": return `<div class="dg-f"><label for="${id}">${esc(f.l)}${H}</label><input type="text" id="${id}" data-k="${f.k}" value="${esc(v||"")}"></div>`;
    case "area": return `<div class="dg-f"><label for="${id}">${esc(f.l)}${H}</label><textarea id="${id}" data-k="${f.k}" rows="${f.r||3}">${esc(v||"")}</textarea></div>`;
-   case "list": return `<div class="dg-f"><div class="dg-l">${esc(f.l)}${H}</div>${Array.from({length:f.n},(_,i)=>`<input type="text" id="${id}_${i}" aria-label="${esc(f.l)} ${i+1}" data-k="${f.k}" data-i="${i}" placeholder="${i+1}." value="${esc((v||[])[i]||"")}">`).join("")}</div>`;
+   case "list": return `<div class="dg-f"><div class="dg-l">${esc(f.l)}${H}</div>${Array.from({length:f.n},(_,i)=>`<input type="text" id="${id}_${i}" aria-label="${esc(f.l)} ${i+1}" data-k="${f.k}" data-i="${i}" placeholder="${f.ph?esc(f.ph[i]):(i+1)+"."}" class="${f.center?"center":""}" value="${esc((v||[])[i]||"")}">`).join("")}</div>`;
+   case "merktext": return `<div class="dg-f"><div class="dg-l">Merktext <span class="hint">– schreib ihn ordentlich in dein Heft ab</span></div>${merkScreen(g)}</div>`;
+   case "abc": return `<div class="dg-f"><div class="dg-l">${esc(f.l)}</div><div class="dg-abc">${[...AZ].map((c,i)=>`<label><b>${c}</b><input type="text" data-k="${f.k}" data-i="${i}" aria-label="Wort mit ${c}" value="${esc((v||[])[i]||"")}"></label>`).join("")}</div></div>`;
+   case "elfinfo": return `<div class="dg-elf"><div><b>So geht's:</b><br>Zeile 1: 1 Wort – ein Ding oder eine Farbe<br>Zeile 2: 2 Wörter – Wie ist es? Was macht es?<br>Zeile 3: 3 Wörter – Wo ist es? Wie genau?<br>Zeile 4: 4 Wörter – Was denkst oder fühlst du?<br>Zeile 5: 1 Wort – ein Schlusswort</div><div class="ex"><b style="font-style:normal;font-size:14px">Beispiel</b><br>Blau<br>Wasser glitzert<br>im kleinen Bach<br>ich möchte es schützen<br>Leben</div></div>`;
    case "table": return `<div class="dg-f"><div class="dg-l">${esc(f.l)}${H}</div><div class="dg-tblw"><table class="dg-tbl"><tr>${f.cols.map(c=>`<th>${esc(c)}</th>`).join("")}${f.check?`<th>${esc(f.check)}</th>`:""}</tr>${Array.from({length:f.rows},(_,r)=>`<tr>${f.cols.map((c,ci)=>`<td><input type="text" aria-label="${esc(c)} ${r+1}" data-k="${f.k}" data-r="${r}" data-c="${ci}" value="${esc(((v||[])[r]||[])[ci]||"")}"></td>`).join("")}${f.check?`<td class="cb"><input type="checkbox" aria-label="${esc(f.check)} ${r+1}" data-k="${f.k}" data-r="${r}" data-c="x" ${((v||[])[r]||[]).x?"checked":""}></td>`:""}</tr>`).join("")}</table></div></div>`;
    case "checks": return `<div class="dg-f"><div class="dg-l">${esc(f.l)}${H}</div><div class="dg-checks">${f.o.map((o,i)=>`<label><input type="checkbox" data-k="${f.k}" data-o="${esc(o)}" ${(v||[]).includes(o)?"checked":""}> ${esc(o)}</label>`).join("")}</div></div>`;
    case "faces": return `<div class="dg-f"><div class="dg-l">${esc(f.l)}${H}</div><div class="dg-faces">${FACES.map((x,i)=>`<button type="button" data-k="${f.k}" data-set="${i}" aria-pressed="${v===i}" aria-label="${["gut","mittel","nicht gut"][i]}">${x}</button>`).join("")}</div></div>`;
@@ -2304,7 +2610,11 @@ function dgPaper(){
     if(f.row) return `<div class="row">${f.row.map(one).join("")}</div>`;
     switch(f.ty){
       case "text": case "area": return B(f.l,val(v[f.k]));
-      case "list": return B(f.l,(v[f.k]||[]).filter(Boolean).map((x,i)=>`<div style="${ink};font-size:11.5pt">${i+1}. ${esc(x)}</div>`).join("")||val(""));
+      case "merktext": return merkBox(g);
+      case "elfinfo": return "";
+      case "abc": return B(f.l,`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1mm 5mm;font-size:10.5pt">${[...AZ].map((c,i)=>`<div><b>${c}</b> <span style="${ink}">${esc((v[f.k]||[])[i]||"")}</span></div>`).join("")}</div>`);
+      case "list": if(f.center) return B(f.l,`<div style="text-align:center;font-size:13pt;line-height:1.7;${ink}">${(v[f.k]||[]).map(x=>esc(x||"")).join("<br>")||"–"}</div>`);
+        return B(f.l,(v[f.k]||[]).filter(Boolean).map((x,i)=>`<div style="${ink};font-size:11.5pt">${i+1}. ${esc(x)}</div>`).join("")||val(""));
       case "table": return B(f.l,`<table class="t"><tr>${f.cols.map(c=>`<th>${esc(c)}</th>`).join("")}${f.check?`<th style="width:14%">${esc(f.check)}</th>`:""}</tr>${(v[f.k]||[]).filter(r=>r&&(Object.values(r).some(Boolean))).map(r=>`<tr>${f.cols.map((c,ci)=>`<td style="${ink};height:auto;padding:1.2mm 2mm">${esc(r[ci]||"")}</td>`).join("")}${f.check?`<td style="text-align:center">${r.x?"✓":""}</td>`:""}</tr>`).join("")||`<tr><td colspan="${f.cols.length+(f.check?1:0)}" style="color:#999">– leer –</td></tr>`}</table>`);
       case "checks": return B(f.l,`<div class="cbs">${f.o.map(o=>`<span style="${(v[f.k]||[]).includes(o)?"font-weight:700;"+ink:"color:#888"}">${(v[f.k]||[]).includes(o)?"☑":"☐"} ${esc(o)}</span>`).join("")}</div>`.replace(/<span style/g,'<span class="nobox" style'));
       case "faces": return B(f.l,`<div style="font-size:20pt">${v[f.k]!=null?FACES[v[f.k]]:"–"}</div>`);
@@ -2717,7 +3027,7 @@ function applyView(){
     $("#viewToggle").textContent="Zurück zur Lehrer-Ansicht"; DG.locked=false;
     EZ.room=ex[1]; setTab("escape"); return;
   }
-  const m=bl?null:h.match(/^schueler(?:-(detektiv|nummer|bild|wf|kreuz|wort|lesen)(?:-(\d{1,2}))?)?$/);
+  const m=bl?null:h.match(/^schueler(?:-(detektiv|nummer|bild|wf|kreuz|wort|lesen|merk)(?:-(\d{1,2}))?)?$/);
   const st=!!(m||bl);
   DG.locked=false;
   document.body.classList.toggle("student",st);
@@ -2733,8 +3043,9 @@ function applyView(){
     setTab("uebungen");
     if(m&&m[1]){
       const n=+m[2], okN=n>=1&&n<=17;
-      if(m[1]==="lesen"){
+      if(m[1]==="lesen"||m[1]==="merk"){
         if(okN){S.goal=S.wfGoal=n;}
+        RD.view=m[1];
         renderAll(); setTab("still");
       }else if(m[1]==="kreuz"||m[1]==="wort"){
         if(okN){S.goal=S.wfGoal=n;}

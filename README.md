@@ -5,9 +5,9 @@ Eine Unterrichtssammlung für den **Freiday** an der Mittelschule (Österreich):
 **Zur Werkstatt:** https://haro2204.github.io/Freiday-Werkstatt/
 **Schüleransicht (nur Übungen):** https://haro2204.github.io/Freiday-Werkstatt/#schueler
 
-Direkt zu einer Übung: `#schueler-detektiv`, `#schueler-nummer`, `#schueler-wf-13` (Wahr oder falsch zu Ziel 13), `#schueler-kreuz-13` (Kreuzworträtsel) oder `#schueler-wort-13` (Wortsuche) oder `#schueler-lesen-13` (Lesetext mit Vorlesefunktion).
+Direkt zu einer Übung: `#schueler-detektiv`, `#schueler-nummer`, `#schueler-wf-13` (Wahr oder falsch zu Ziel 13), `#schueler-kreuz-13` (Kreuzworträtsel) oder `#schueler-wort-13` (Wortsuche) oder `#schueler-lesen-13` (Lesetext mit Vorlesefunktion) oder `#schueler-merk-13` (Merktext zum Abschreiben).
 
-Digitale Arbeitsblätter: `#schueler-blatt-logbuch-13` – statt `logbuch` geht auch `steckbrief`, `ideen`, `recherche`, `reflexion`, `lesen`, `plakat`, `brief`, `comic`, `erfinder` oder `check` (bei `brief` und `check` ohne Zielnummer).
+Digitale Arbeitsblätter: `#schueler-blatt-logbuch-13` – statt `logbuch` geht auch `steckbrief`, `ideen`, `recherche`, `reflexion`, `lesen`, `merk`, `abc`, `elfchen`, `zeitung`, `slogan`, `plakat`, `brief`, `comic`, `erfinder` oder `check` (bei `brief` und `check` ohne Zielnummer).
 
 Escape-Rooms: `#schueler-escape-meer`, `#schueler-escape-klima`, `#schueler-escape-garten`, `#schueler-escape-agenda`, `#schueler-escape-fair`, `#schueler-escape-gesund`, `#schueler-escape-erfinder`.
 
@@ -20,7 +20,7 @@ Escape-Rooms: `#schueler-escape-meer`, `#schueler-escape-klima`, `#schueler-esca
 | Online-Übungen | Ziel-Detektiv, Wahr oder falsch, Nummern-Profi – für das iPad, mit QR-Code (Beamer oder Druckblatt mit 1 oder 6 Codes) |
 | Rätsel | Kreuzworträtsel und Wortsuche (leicht, mittel, schwer) zu jedem Ziel; am iPad lösbar, druckbar mit Lösungsblatt, Wortsuche auch 2× pro A4 |
 | Spiele | zum Ausdrucken und Laminieren: Memory, Domino, Ziele-Bingo (mit Rufkarten), Quizkarten mit Lösung, Erklärkarten; mit Rückseiten und Spielregel-Karten |
-| Stillarbeit | 7 Stundenbilder à 50 Minuten mit Arbeitsblatt (Lesen & verstehen, Ziel-Plakat, Brief an mich 2030, Comic, Erfinder-Skizze, Nachhaltigkeits-Check, Rätselstunde); Lesetexte zu allen 17 Zielen, am iPad mit Vorlesefunktion |
+| Stillarbeit | 13 Stundenbilder à 50 Minuten mit Arbeitsblatt (Lesen & verstehen, Merktext & Heftseite, Stillarbeits-Plan, Ziel-ABC, Elfchen, Zeitungsbericht, Diagramm lesen, Slogan & Werbeplakat, Ziel-Plakat, Brief an mich 2030, Comic, Erfinder-Skizze, Nachhaltigkeits-Check) plus Rätselstunde; Merktexte und Lesetexte zu allen 17 Zielen; bearbeitbarer Stillarbeits-Plan mit QR-Codes (auch für eigene Videos); Schreiblinien abschaltbar |
 | Digital ausfüllen | 11 Arbeitsblätter als iPad-Formulare mit Zeichenflächen, automatischem Zwischenspeichern, Selbstkontrolle und Abgabe als A4-Datei; QR-Code je Blatt |
 | Klassenspiel | Zukunfts-Show (15 Stufen, 3 Joker, Sicherheitsstufen) und Team-Quiz (2–5 Teams, Timer, Siegerpodest) für den Beamer |
 | Escape-Rooms | 7 Räume (SOS im Ozean, Mission Klima-Code, Das Rätsel im Schulgarten, Die verschwundene Agenda 2030, Die Fair-Detektive, Gesund durch den Tag, Die Erfinder-Werkstatt) mit je 5 Schlössern und Endschloss; am iPad spielbar (Timer, Tipps, Fortschritt bleibt gespeichert, Urkunde) oder als Druckpaket (Lehrerblatt, Lösungsbogen, Rätselblätter, Tipp- und Buchstabenkarten, Urkunde) |
