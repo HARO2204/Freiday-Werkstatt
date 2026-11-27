@@ -2990,6 +2990,28 @@ const ESC=[
     h:["Am Anfang steht ein Problem, am Ende wird getestet.","Die erste Zahl ist 4."]},
    {ty:"luecken",t:"Tüftels Bauplan",intro:"Auf dem Bauplan fehlen Wörter. Die Anfangsbuchstaben ergeben von oben nach unten das Codewort.",s:[["Die","liefert Licht und Wärme.","SONNE"],["Eine","hilft uns im Dunkeln.","TASCHENLAMPE"],["Statt Dinge wegzuwerfen, kann man sie","","REPARIEREN"],["Aus einem alten Karton kann man einen","für Hefte basteln.","ORDNER"],["Was niemand mehr braucht, landet im","","MÜLL"]],code:"STROM",rw:"D",
     h:["Das Codewort hat 5 Buchstaben. Er fließt durch das Kabel zum Gerät.","S – T – R – O – M"]}
+  ]},
+ {id:"armut",t:"Die verschlossene Spendenkiste",goals:[1,2,10],c:"#d33a31",min:45,final:"HILFE",fh:"Das brauchen Menschen in Not – und ihr könnt sie geben.",
+  x:[
+   {ty:"symbole",t:"Die Rechnung vom Sozialmarkt",intro:"Am Deckel klebt eine Rechnung vom Sozialmarkt – aber statt Zahlen stehen dort Bilder. Gleiche Bilder haben immer den gleichen Wert.",eq:[["#1","+","#1","=",10],["#2","+","#1","=",13],["#10","−","#2","=",1]],q:["#10","+","#1","×","#2"],code:"49",rw:"7",
+    h:["Zwei Haus-Bilder ergeben 10. Wie viel ist eines wert?","Haus = 5, Schüssel = 8, Pfeile = 9. Punkt vor Strich!"]},
+   {ty:"gitter",t:"Das Lager-Regal",intro:"Im Lager vom Sozialmarkt sind die Fächer nummeriert. Der Buchstabe sagt euch die Spalte, die Zahl die Zeile. Lest die Buchstaben auf diesen Feldern der Reihe nach:",grid:["CRUNE","GSDOT","WPIKL","BMFZA","EHVJN"],coords:["C2","E4","A1","B5"],code:"DACH",rw:"1",
+    h:["C2 heißt: Spalte C, Zeile 2.","Das Wort hat 4 Buchstaben. Jeder Mensch braucht eines über dem Kopf."]}],
+  msg:["Klick! Das erste Schloss ist offen. Herr Berger atmet auf.","Die Hälfte ist geschafft! Durch einen Spalt seht ihr schon die Winterjacken.","Nur noch ein Schloss! Die Kiste wackelt schon …","Alle Schlösser sind offen! Jetzt fehlt nur noch das Endschloss."],
+  al:["Achtung! Der Sozialmarkt holt die Kiste bald ab – die Hälfte der Zeit ist um!","Alarm! Nur noch 5 Minuten, dann kommt der Lieferwagen!"],
+  story:"Eure Schule hat einen ganzen Monat lang für den Sozialmarkt gesammelt: Schulsachen, Winterjacken und Einkaufsgutscheine für Familien, die wenig Geld haben. Alles liegt in der großen Spendenkiste. Doch Schulwart Herr Berger hat die Kiste aus Versehen mit fünf Schlössern versperrt – und den Zettel mit den Codes verloren! Heute Nachmittag holt der Sozialmarkt die Kiste ab. Löst die Rätsel rund um Armut und Hilfe. Jedes geöffnete Schloss verrät euch einen Buchstaben für das Passwort.",
+  win:"Die Spendenkiste springt auf! Pünktlich fährt der Lieferwagen vom Sozialmarkt vor. Viele Familien bekommen jetzt warme Jacken und volle Federpennale. Ihr habt gezeigt: Gemeinsam können wir etwas gegen Armut tun!",
+  p:[
+   {ty:"rechnen",t:"Die Flohmarkt-Kasse",intro:"Für die Spendenkiste hat eure Schule einen Flohmarkt gemacht. Herr Berger hat aufgeschrieben, was jeder Stand eingenommen hat.",cols:["Stand","Euro"],rows:[["Bücher",34],["Spielsachen",58],["Kuchen",76],["Kleidung",42]],q:"Wie viele Euro hat der Flohmarkt insgesamt eingenommen?",code:"210",rw:"L",
+    h:["Zählt alle vier Zahlen zusammen.","34 + 58 = 92 und 76 + 42 = 118. Jetzt noch 92 + 118."]},
+   {ty:"a1z26",t:"Der Zettel in der Kiste",intro:"Durch einen Schlitz seht ihr einen Zettel. Darauf steht etwas, das jeder Mensch jeden Tag braucht – aber nur in Zahlen. Jede Zahl steht für einen Buchstaben im Alphabet.",nums:[5,19,19,5,14],code:"ESSEN",rw:"E",
+    h:["5 ist der fünfte Buchstabe im Alphabet: E.","Das Wort beginnt mit E und hat zwei S."]},
+   {ty:"wf",t:"Stimmt das?",intro:"Sieben Aussagen über Armut – nur die richtigen zählen. Ihre Buchstaben ergeben von oben nach unten das Codewort.",st:[["Auch in Österreich gibt es Kinder, die in Armut leben.",1,"B"],["Arm ist nur, wer auf der Straße schläft.",0,"K"],["In einem Sozialmarkt können Menschen mit wenig Geld günstig einkaufen.",1,"R"],["Wer arm ist, ist selbst schuld.",0,"Z"],["Das erste der 17 Ziele heißt „Keine Armut“.",1,"O"],["Alle Kinder auf der Welt können zur Schule gehen.",0,"A"],["Armut kann heißen, dass ein Kind nicht auf Schulausflüge mitfahren kann.",1,"T"]],code:"BROT",rw:"H",
+    h:["Vier Aussagen sind richtig.","Das Codewort gibt es beim Bäcker."]},
+   {ty:"caesar",t:"Herrn Bergers Geheimschrift",intro:"Herr Berger hat sich ein Wort in Geheimschrift notiert. Es sagt, was eure Schule für die Kiste gemacht hat.",enc:"VSHQGHQ",shift:3,code:"SPENDEN",rw:"F",
+    h:["Geht bei jedem Buchstaben 3 Stellen im Alphabet zurück. Aus D wird A.","V wird zu S, S wird zu P. Das Wort hat 7 Buchstaben."]},
+   {ty:"projekte",t:"Wer hilft wie?",intro:"Drei Klassen haben Ideen gegen Armut. Zu welchem Ziel passt jede Idee am besten? Schreibt die drei Zielnummern ohne Abstand hintereinander.",items:[["Spielsachen für Kinder aus Familien mit wenig Geld sammeln",[1,14]],["Übrig gebliebenes Brot einer Lebensmittel-Hilfe geben",[6,2]],["Kostenlose Lernhilfe für jüngere Kinder anbieten",[4,9]]],code:"124",rw:"I",
+    h:["Der Code hat drei Ziffern.","Das Brot gehört zu Ziel 2: Kein Hunger."]}
   ]}
 ];
 
