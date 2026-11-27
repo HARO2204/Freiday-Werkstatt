@@ -464,6 +464,22 @@ body:not(.student) .read-card{order:2}
 .ez-mtab{border-collapse:collapse;margin:0 auto}
 .ez-mtab td{border:1px solid rgba(255,255,255,.25);padding:3px 4px;text-align:center;min-width:44px;vertical-align:top}
 .ez-mtab b{display:block;font-size:17px}.ez-mtab span{display:block;font-size:11px;color:#ffd166;white-space:nowrap}
+.ez-calc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ez-calc span{background:rgba(0,0,0,.28);border-radius:12px;padding:8px 14px;font:800 clamp(18px,2.2vw,24px) var(--f-display)}
+.ez-calc small{font-size:12px;opacity:.6;margin-right:6px}
+.ez-shop{display:flex;flex-direction:column;gap:8px}
+.ez-cat{display:grid;grid-template-columns:minmax(90px,130px) 1fr;gap:8px;align-items:center}
+.ez-cat>b{font-weight:800;color:#ffd166}
+.ez-opts2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ez-ware{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:600 15px var(--f-body);color:#fff;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 34px 8px 10px;cursor:pointer;min-height:56px}
+.ez-ware em{font-style:normal;font-weight:800;color:#ffd166}
+.ez-ware u{position:absolute;top:6px;right:8px;text-decoration:none;font:800 16px var(--f-display);width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.15)}
+.ez-ware[aria-pressed="true"]{border-color:#ffd166;background:rgba(255,209,102,.18)}
+.ez-shop.done .ez-ware[aria-pressed="true"]{border-color:#5fe39a;background:rgba(95,227,154,.2)}
+.ez-shop.done .ez-ware[aria-pressed="true"] u{background:#5fe39a;color:#06331c}
+.ez-sum{background:rgba(0,0,0,.3);border-radius:12px;padding:10px 14px;font-size:16px}
+.ez-shop.over .ez-sum{color:#ff8a7a}.ez-shop.done .ez-sum{color:#5fe39a;font-weight:700}
+@media (max-width:640px){.ez-cat{grid-template-columns:1fr}.ez-opts2{grid-template-columns:1fr 1fr 1fr}.ez-ware{font-size:13px;padding:24px 6px 6px 7px;hyphens:auto}.ez-ware u{top:4px;right:4px;width:19px;height:19px;font-size:13px}}
 .ez-kd{flex:none;display:flex;gap:4px}
 .ez-kd b{width:34px;height:40px;border-radius:8px;background:#0b1620;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font:800 22px var(--f-display);color:#ffd166}
 .ez-eqs{display:flex;flex-direction:column;gap:10px;align-items:center}
@@ -668,6 +684,17 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
 .paper .ez-mtab{border-collapse:collapse;margin:0 auto}
 .paper .ez-mtab td{border:1px solid #444;padding:.8mm .6mm;text-align:center;width:13mm;vertical-align:top}
 .paper .ez-mtab b{display:block;font-size:11pt}.paper .ez-mtab span{display:block;font-size:7pt;white-space:nowrap}
+.paper .ez-calc{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5mm}
+.paper .ez-calc span{border:1.3px solid #222;border-radius:2mm;padding:1.5mm 3.5mm;font-weight:800;font-size:13pt}
+.paper .ez-calc small{font-size:8pt;color:#666;margin-right:1.5mm}
+.paper .ez-shop{display:flex;flex-direction:column;gap:2mm}
+.paper .ez-cat{display:grid;grid-template-columns:28mm 1fr;gap:2mm;align-items:center}
+.paper .ez-opts2{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}
+.paper .ez-ware{position:relative;display:flex;flex-direction:column;border:1.2px solid #333;border-radius:2mm;padding:1.3mm 7mm 1.3mm 6.5mm;font-size:9.5pt}
+.paper .ez-ware i{position:absolute;left:1.3mm;top:1.2mm;font-style:normal;font-size:11pt}
+.paper .ez-ware em{font-style:normal;font-weight:800}
+.paper .ez-ware u{position:absolute;right:1.5mm;top:1.3mm;text-decoration:none;font-weight:800;font-size:11pt}
+.paper .ez-sum{font-size:11pt;margin-top:1mm}
 .paper .ez-kd{flex:none;display:flex;gap:1.2mm}
 .paper .ez-kd b{width:8mm;height:9mm;border:1.5px solid #222;border-radius:1.5mm;display:grid;place-items:center;font-weight:800;font-size:14pt}
 .paper .ez-eqs{display:flex;flex-direction:column;gap:3mm;align-items:center}
@@ -2991,27 +3018,28 @@ const ESC=[
    {ty:"luecken",t:"Tüftels Bauplan",intro:"Auf dem Bauplan fehlen Wörter. Die Anfangsbuchstaben ergeben von oben nach unten das Codewort.",s:[["Die","liefert Licht und Wärme.","SONNE"],["Eine","hilft uns im Dunkeln.","TASCHENLAMPE"],["Statt Dinge wegzuwerfen, kann man sie","","REPARIEREN"],["Aus einem alten Karton kann man einen","für Hefte basteln.","ORDNER"],["Was niemand mehr braucht, landet im","","MÜLL"]],code:"STROM",rw:"D",
     h:["Das Codewort hat 5 Buchstaben. Er fließt durch das Kabel zum Gerät.","S – T – R – O – M"]}
   ]},
- {id:"armut",t:"Die verschlossene Spendenkiste",goals:[1,2,10],c:"#d33a31",min:45,final:"HILFE",fh:"Das brauchen Menschen in Not – und ihr könnt sie geben.",
+ {id:"armut",t:"Die verschlossene Spendenkiste",goals:[1,2,10],c:"#d33a31",min:50,final:"HILFE",fh:"Das brauchen Menschen in Not – und ihr könnt sie geben.",
   x:[
-   {ty:"symbole",t:"Die Rechnung vom Sozialmarkt",intro:"Am Deckel klebt eine Rechnung vom Sozialmarkt – aber statt Zahlen stehen dort Bilder. Gleiche Bilder haben immer den gleichen Wert.",eq:[["#1","+","#1","=",10],["#2","+","#1","=",13],["#10","−","#2","=",1]],q:["#10","+","#1","×","#2"],code:"49",rw:"7",
-    h:["Zwei Haus-Bilder ergeben 10. Wie viel ist eines wert?","Haus = 5, Schüssel = 8, Pfeile = 9. Punkt vor Strich!"]},
-   {ty:"gitter",t:"Das Lager-Regal",intro:"Im Lager vom Sozialmarkt sind die Fächer nummeriert. Der Buchstabe sagt euch die Spalte, die Zahl die Zeile. Lest die Buchstaben auf diesen Feldern der Reihe nach:",grid:["CRUNE","GSDOT","WPIKL","BMFZA","EHVJN"],coords:["C2","E4","A1","B5"],code:"DACH",rw:"1",
-    h:["C2 heißt: Spalte C, Zeile 2.","Das Wort hat 4 Buchstaben. Jeder Mensch braucht eines über dem Kopf."]}],
+   {ty:"symbole",t:"Die Rechnung vom Sozialmarkt",intro:"Am Deckel klebt eine Rechnung vom Sozialmarkt – aber statt Zahlen stehen dort Bilder. Gleiche Bilder haben immer den gleichen Wert.",eq:[["#1","+","#1","+","#1","=",18],["#2","+","#2","−","#1","=",10],["#4","×","#2","=",24],["#10","−","#4","=",9]],q:["#2","×","#4","−","#10","+","#1"],code:"18",rw:"7",
+    h:["Beginnt oben: Drei Haus-Bilder ergeben 18.","Haus = 6, Schüssel = 8, Buch = 3, Pfeile = 12. Punkt vor Strich!"]},
+   {ty:"projekte",t:"Die Ideen-Wand",intro:"Fünf Klassen haben Ideen für eine gerechtere Welt an die Wand gehängt. Zu welchem Ziel passt jede Idee am besten? Schreibt die fünf Zielnummern ohne Abstand hintereinander.",items:[["Spielsachen für Kinder aus Familien mit wenig Geld sammeln",[1,14]],["Übrig gebliebenes Brot einer Lebensmittel-Hilfe geben",[6,2]],["Kostenlose Lernhilfe für jüngere Kinder anbieten",[4,9]],["Ein Plakat: Mädchen und Buben bekommen gleich viel Taschengeld",[5,15]],["Eine Rampe bauen, damit alle Menschen in die Bücherei kommen",[10,3]]],code:"124510",rw:"1",
+    h:["Der Code hat sechs Ziffern, weil eine Zielnummer zweistellig ist.","Die Rampe gehört zu Ziel 10: Weniger Ungleichheiten."]}],
   msg:["Klick! Das erste Schloss ist offen. Herr Berger atmet auf.","Die Hälfte ist geschafft! Durch einen Spalt seht ihr schon die Winterjacken.","Nur noch ein Schloss! Die Kiste wackelt schon …","Alle Schlösser sind offen! Jetzt fehlt nur noch das Endschloss."],
   al:["Achtung! Der Sozialmarkt holt die Kiste bald ab – die Hälfte der Zeit ist um!","Alarm! Nur noch 5 Minuten, dann kommt der Lieferwagen!"],
   story:"Eure Schule hat einen ganzen Monat lang für den Sozialmarkt gesammelt: Schulsachen, Winterjacken und Einkaufsgutscheine für Familien, die wenig Geld haben. Alles liegt in der großen Spendenkiste. Doch Schulwart Herr Berger hat die Kiste aus Versehen mit fünf Schlössern versperrt – und den Zettel mit den Codes verloren! Heute Nachmittag holt der Sozialmarkt die Kiste ab. Löst die Rätsel rund um Armut und Hilfe. Jedes geöffnete Schloss verrät euch einen Buchstaben für das Passwort.",
   win:"Die Spendenkiste springt auf! Pünktlich fährt der Lieferwagen vom Sozialmarkt vor. Viele Familien bekommen jetzt warme Jacken und volle Federpennale. Ihr habt gezeigt: Gemeinsam können wir etwas gegen Armut tun!",
   p:[
-   {ty:"rechnen",t:"Die Flohmarkt-Kasse",intro:"Für die Spendenkiste hat eure Schule einen Flohmarkt gemacht. Herr Berger hat aufgeschrieben, was jeder Stand eingenommen hat.",cols:["Stand","Euro"],rows:[["Bücher",34],["Spielsachen",58],["Kuchen",76],["Kleidung",42]],q:"Wie viele Euro hat der Flohmarkt insgesamt eingenommen?",code:"210",rw:"L",
-    h:["Zählt alle vier Zahlen zusammen.","34 + 58 = 92 und 76 + 42 = 118. Jetzt noch 92 + 118."]},
-   {ty:"a1z26",t:"Der Zettel in der Kiste",intro:"Durch einen Schlitz seht ihr einen Zettel. Darauf steht etwas, das jeder Mensch jeden Tag braucht – aber nur in Zahlen. Jede Zahl steht für einen Buchstaben im Alphabet.",nums:[5,19,19,5,14],code:"ESSEN",rw:"E",
-    h:["5 ist der fünfte Buchstabe im Alphabet: E.","Das Wort beginnt mit E und hat zwei S."]},
-   {ty:"wf",t:"Stimmt das?",intro:"Sieben Aussagen über Armut – nur die richtigen zählen. Ihre Buchstaben ergeben von oben nach unten das Codewort.",st:[["Auch in Österreich gibt es Kinder, die in Armut leben.",1,"B"],["Arm ist nur, wer auf der Straße schläft.",0,"K"],["In einem Sozialmarkt können Menschen mit wenig Geld günstig einkaufen.",1,"R"],["Wer arm ist, ist selbst schuld.",0,"Z"],["Das erste der 17 Ziele heißt „Keine Armut“.",1,"O"],["Alle Kinder auf der Welt können zur Schule gehen.",0,"A"],["Armut kann heißen, dass ein Kind nicht auf Schulausflüge mitfahren kann.",1,"T"]],code:"BROT",rw:"H",
-    h:["Vier Aussagen sind richtig.","Das Codewort gibt es beim Bäcker."]},
-   {ty:"caesar",t:"Herrn Bergers Geheimschrift",intro:"Herr Berger hat sich ein Wort in Geheimschrift notiert. Es sagt, was eure Schule für die Kiste gemacht hat.",enc:"VSHQGHQ",shift:3,code:"SPENDEN",rw:"F",
-    h:["Geht bei jedem Buchstaben 3 Stellen im Alphabet zurück. Aus D wird A.","V wird zu S, S wird zu P. Das Wort hat 7 Buchstaben."]},
-   {ty:"projekte",t:"Wer hilft wie?",intro:"Drei Klassen haben Ideen gegen Armut. Zu welchem Ziel passt jede Idee am besten? Schreibt die drei Zielnummern ohne Abstand hintereinander.",items:[["Spielsachen für Kinder aus Familien mit wenig Geld sammeln",[1,14]],["Übrig gebliebenes Brot einer Lebensmittel-Hilfe geben",[6,2]],["Kostenlose Lernhilfe für jüngere Kinder anbieten",[4,9]]],code:"124",rw:"I",
-    h:["Der Code hat drei Ziffern.","Das Brot gehört zu Ziel 2: Kein Hunger."]}
+   {ty:"rechnen",t:"Die Flohmarkt-Kasse",intro:"Für die Spendenkiste hat eure Schule einen Flohmarkt gemacht. Herr Berger hat aufgeschrieben, wie viel an jedem Stand verkauft wurde. Für die Tische mussten 12 € Miete bezahlt werden. Was übrig bleibt, wird gerecht auf 4 Familien aufgeteilt.",cols:["Stand","verkauft","Preis pro Stück"],rows:[["Bücher","18 Stück","2 €"],["Spielsachen","14 Stück","3 €"],["Kuchenstücke","45 Stück","1 €"],["Pullover","9 Stück","5 €"]],q:"Wie viele Euro bekommt jede Familie?",code:"39",rw:"L",
+    h:["Rechnet zuerst für jeden Stand: Stück × Preis. Dann alles zusammen, dann die Miete weg.","36 + 42 + 45 + 45 = 168. Minus 12 sind 156. Jetzt durch 4."]},
+   {ty:"einkauf",t:"Das Einkaufs-Spiel",intro:"Familie Huber hat diese Woche nur noch 14 € für den Einkauf. Sie braucht von jeder Sorte genau eine Sache. Kauft so ein, dass ihr genau 14 € ausgebt – keinen Cent mehr und keinen Cent weniger. Es gibt nur eine Möglichkeit! Die Buchstaben auf euren Waren ergeben von oben nach unten das Codewort.",budget:14,
+    cats:[["Brot",[["Vollkornbrot",3.5,"K"],["6 Semmeln",3,"R"],["Toastbrot",2,"T"]]],["Milch",[["Milch 1 l",1,"A"],["Bio-Milch 1 l",2,"O"],["Kakao-Drink",1.5,"U"]]],["Gemüse",[["Karotten 1 kg",2.5,"F"],["Paprika",3.5,"S"],["Tomaten",3,"W"]]],["Obst",[["Erdbeeren",3,"N"],["Äpfel 1 kg",2.5,"I"],["Bananen 1 kg",2,"E"]]],["Für die Schule",[["Füllfeder",7.5,"D"],["Schulheft",1,"B"],["Malkasten",6.5,"L"]]]],code:"TAFEL",rw:"E",
+    h:["Kauft zuerst überall das Billigste. Wie viel Geld bleibt dann noch übrig?","Das Billigste kostet zusammen 8,50 €. Es fehlen also noch 5,50 €. Tauscht genau eine Sache gegen eine teurere – um wie viel ist sie teurer?"]},
+   {ty:"wf",t:"Stimmt das?",intro:"Acht Aussagen über Armut – nur die richtigen zählen. Ihre Buchstaben ergeben von oben nach unten das Codewort. Achtung, manche sind knifflig!",st:[["Armut bedeutet nur, dass man kein Geld für Süßigkeiten hat.",0,"S"],["Auch Menschen, die arbeiten gehen, können arm sein.",1,"M"],["Auch in Österreich gibt es Kinder, die von Armut bedroht sind.",1,"I"],["Ein Sozialmarkt ist ein Geschäft, in dem nur reiche Menschen einkaufen dürfen.",0,"O"],["Armut kann bedeuten, dass man die Wohnung im Winter nicht warm heizen kann.",1,"E"],["Kinder aus armen Familien sind weniger klug als andere Kinder.",0,"R"],["Weltweit leben heute weniger Menschen in sehr großer Armut als vor 30 Jahren.",1,"T"],["Eine gute Schulbildung hilft, später nicht arm zu sein.",1,"E"]],code:"MIETE",rw:"H",
+    h:["Fünf Aussagen sind richtig.","Das Codewort ist Geld, das man jeden Monat für die Wohnung zahlt."]},
+   {ty:"caesar",t:"Herrn Bergers Geheimschrift",intro:"Herr Berger hat sich ein langes Wort in Geheimschrift notiert. Es sagt, was eine gute Schule ausmacht.",enc:"EZXFRRJSMFQY",shift:5,key:"Den Schlüssel hat Herr Berger versteckt: „Jeder Buchstabe wurde nach hinten verschoben – um so viele Stellen, wie die Nummer von ‚Keine Armut‘ und die Nummer von ‚Hochwertige Bildung‘ zusammen ergeben.“",code:"ZUSAMMENHALT",rw:"F",
+    h:["Keine Armut ist Ziel 1, Hochwertige Bildung ist Ziel 4. Also 5 Stellen zurück.","E wird zu Z, Z wird zu U. Das Wort hat 12 Buchstaben und beginnt mit ZUSAMMEN."]},
+   {ty:"a1z26",t:"Der Rechen-Zettel",intro:"Durch einen Schlitz seht ihr einen Zettel mit Rechnungen. Jedes Ergebnis steht für einen Buchstaben im Alphabet (A = 1, B = 2 …). Das Wort ist etwas, das jeder Mensch braucht.",ex:["4 × 6 − 1","45 : 3","2 × 2 × 2","7 + 7","3 × 7","28 : 2","50 − 43"],nums:[23,15,8,14,21,14,7],code:"WOHNUNG",rw:"I",
+    h:["Rechnet jede Aufgabe aus und schaut in der Tabelle nach. 4 × 6 − 1 = 23 = W.","Das Wort beginnt mit WOH."]}
   ]}
 ];
 
@@ -3033,10 +3061,11 @@ function ezBody(p,paper){
   const tok=t=>typeof t==="string"&&t[0]==="#"?(paper?gImgP(goal(+t.slice(1)),13):`<img class="ez-ic" src="${ICON[+t.slice(1)]}" alt="Bild">`):`<span class="ez-op">${t}</span>`;
   switch(p.ty){
   case "caesar":
-    h+=`<div class="ez-big">${p.enc}</div><div class="ez-key">Schlüssel: Jeder Buchstabe wurde um ${p.shift} Stellen im Alphabet nach hinten verschoben (aus A wurde ${AZ[p.shift]}).</div>
+    h+=`<div class="ez-big">${p.enc}</div><div class="ez-key">${p.key?esc(p.key):`Schlüssel: Jeder Buchstabe wurde um ${p.shift} Stellen im Alphabet nach hinten verschoben (aus A wurde ${AZ[p.shift]}).`}</div>
       <div class="ez-alw"><table class="ez-alpha"><tr>${[...AZ].map(c=>`<td>${c}</td>`).join("")}</tr></table></div>`;break;
   case "a1z26":
-    h+=`<div class="ez-big" style="letter-spacing:.06em">${p.nums.join(" – ")}</div>
+    h+=p.ex?`<div class="ez-calc">${p.ex.map((e,i)=>`<span><small>${i+1}.</small>${esc(e)}</span>`).join("")}</div>`:`<div class="ez-big" style="letter-spacing:.06em">${p.nums.join(" – ")}</div>`;
+    h+=`
       <div class="ez-alw"><table class="ez-alpha"><tr>${[...AZ].slice(0,13).map(c=>`<td>${c}</td>`).join("")}</tr><tr>${[...AZ].slice(0,13).map((c,i)=>`<td>${i+1}</td>`).join("")}</tr></table></div>
       <div class="ez-alw"><table class="ez-alpha"><tr>${[...AZ].slice(13).map(c=>`<td>${c}</td>`).join("")}</tr><tr>${[...AZ].slice(13).map((c,i)=>`<td>${i+14}</td>`).join("")}</tr></table></div>`;break;
   case "rueck":
@@ -3060,6 +3089,11 @@ function ezBody(p,paper){
     h+=`<div class="ez-morse">${[...p.word].map(c=>`<span>${mSym(c)}</span>`).join("<i>/</i>")}</div>
       ${paper?"":`<div class="bar"><button class="ez-btn gold" type="button" data-ez="play">🔊 Funkspruch anhören</button></div>`}
       <div class="ez-alw"><table class="ez-mtab">${[0,1].map(k=>`<tr>${[...AZ].slice(k*13,k*13+13).map(c=>`<td><b>${c}</b><span>${mSym(c)}</span></td>`).join("")}</tr>`).join("")}</table></div>`;break;
+  case "einkauf":{
+    const eur=v=>v.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+    h+=`<div class="ez-shop" data-budget="${p.budget}">${p.cats.map((c,ci)=>`<div class="ez-cat"><b>${esc(c[0])}</b><div class="ez-opts2">${c[1].map((o,oi)=>paper?`<span class="ez-ware"><i>☐</i>${esc(o[0])}<em>${eur(o[1])}</em><u>${o[2]}</u></span>`
+      :`<button type="button" class="ez-ware" data-ez="buy" data-c="${ci}" data-o="${oi}" data-p="${o[1]}" aria-pressed="false">${esc(o[0])}<em>${eur(o[1])}</em><u>${o[2]}</u></button>`).join("")}</div></div>`).join("")}
+      ${paper?`<div class="ez-sum">Unser Einkauf kostet: <span class="ez-gap" style="width:30mm"></span> €</div>`:`<div class="ez-sum" id="ezSum" aria-live="polite">Im Korb: <b>0,00 €</b> von ${eur(p.budget)} · noch nichts gekauft</div>`}</div>`;break;}
   case "knacker":
     h+=`<ol class="ez-list">${p.g.map(g=>`<li><span class="ez-kd">${[...g[0]].map(d=>`<b>${d}</b>`).join("")}</span><span>${KN_TXT[g[1]+","+g[2]]}</span></li>`).join("")}</ol>
       <p class="ez-q">Wie lautet der Code? Er hat 3 verschiedene Ziffern.</p>`;break;
@@ -3314,6 +3348,14 @@ $("#esc").addEventListener("click",e=>{
   if(a==="hint"){if(st.hints[EZ.view]<2){st.hints[EZ.view]++;ezStore();ezPenalty(60000,"+1 min");}ezRender();return;}
   if(a==="fhint"){if(!st.fhint){st.fhint=1;ezStore();ezPenalty(60000,"+1 min");}ezRender();return;}
   if(a==="play"){morsePlay(ezList(r,st.mode)[EZ.view].word,b);return;}
+  if(a==="buy"){
+    const shop=b.closest(".ez-shop"), c=b.dataset.c;
+    shop.querySelectorAll(`[data-c="${c}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b&&b.getAttribute("aria-pressed")!=="true"?"true":"false"));
+    const sel=[...shop.querySelectorAll('[aria-pressed="true"]')], sum=sel.reduce((t,x)=>t+ +x.dataset.p,0), B=+shop.dataset.budget, n=shop.querySelectorAll(".ez-cat").length;
+    const eur=v=>v.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+" €", out=$("#ezSum");
+    shop.classList.toggle("done",sel.length===n&&Math.abs(sum-B)<.001); shop.classList.toggle("over",sum>B+.001);
+    out.innerHTML=`Im Korb: <b>${eur(sum)}</b> von ${eur(B)} · `+(sum>B+.001?"Zu teuer! Legt etwas zurück.":sel.length<n?`noch ${n-sel.length} ${n-sel.length===1?"Sorte":"Sorten"} offen · übrig: ${eur(B-sum)}`:Math.abs(sum-B)<.001?"Genau richtig! Lest jetzt die Buchstaben eurer Waren von oben nach unten.":`Es bleiben ${eur(B-sum)} übrig – das geht genauer!`);
+    if(shop.classList.contains("done")) EZS.unlock(); return;}
   if(a==="lg"){b.textContent=b.textContent===""?"✗":b.textContent==="✗"?"✓":"";b.className=b.textContent==="✓"?"y":b.textContent==="✗"?"n":"";b.dataset.ez="lg";return;}
   if(a==="cert"||a==="certsave"){const doc=makeDoc(ezCert(r,st),"Urkunde "+r.t);const fn=fileName("Urkunde_"+r.t+"_"+st.team);
     if(a==="cert"&&STANDALONE) printDoc(doc,$("#ezCertMsg")); else saveDoc(doc,fn,$("#ezCertMsg"));return;}
