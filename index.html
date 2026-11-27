@@ -464,6 +464,14 @@ body:not(.student) .read-card{order:2}
 .ez-mtab{border-collapse:collapse;margin:0 auto}
 .ez-mtab td{border:1px solid rgba(255,255,255,.25);padding:3px 4px;text-align:center;min-width:44px;vertical-align:top}
 .ez-mtab b{display:block;font-size:17px}.ez-mtab span{display:block;font-size:11px;color:#ffd166;white-space:nowrap}
+.ez-diary{margin-top:12px;background:#fdf6e3;color:#3b2f1e;border-radius:6px 16px 16px 6px;border-left:8px solid #c9a96e;padding:14px 18px;font:500 clamp(16px,1.8vw,18px)/1.55 var(--f-body);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.ez-diary.fresh{animation:ezin .8s}
+.ez-diary .hd{font:800 14px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#9a3b2f;margin-bottom:4px}
+.ez-diary p{margin:0 0 10px;font-style:italic}
+.ez-diary .dq{background:rgba(201,169,110,.25);border-radius:10px;padding:8px 12px;font-style:normal;font-weight:700;font-size:.95em}
+.ez-diary.last{max-width:640px;text-align:left}
+.ez-diarybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:rgba(253,246,227,.1);border:1px dashed rgba(253,246,227,.4);border-radius:12px;padding:10px 14px}
+.ez-diarybar .note{color:rgba(255,255,255,.75);flex:1 1 260px}
 .ez-calc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .ez-calc span{background:rgba(0,0,0,.28);border-radius:12px;padding:8px 14px;font:800 clamp(18px,2.2vw,24px) var(--f-display)}
 .ez-calc small{font-size:12px;opacity:.6;margin-right:6px}
@@ -684,6 +692,11 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
 .paper .ez-mtab{border-collapse:collapse;margin:0 auto}
 .paper .ez-mtab td{border:1px solid #444;padding:.8mm .6mm;text-align:center;width:13mm;vertical-align:top}
 .paper .ez-mtab b{display:block;font-size:11pt}.paper .ez-mtab span{display:block;font-size:7pt;white-space:nowrap}
+.paper .dy{border:1.4px solid #8a6d3b;border-left:3mm solid #c9a96e;border-radius:2mm;padding:2.5mm 3.5mm;display:flex;flex-direction:column;gap:1.5mm;font-size:9.5pt;line-height:1.4;background:#fffaf0;overflow:hidden}
+.paper .dy .dh{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;color:#9a3b2f;font-size:10.5pt}
+.paper .dy .dh small{font-weight:600;color:#777;font-size:8pt}
+.paper .dy p{margin:0;font-style:italic;flex:1}
+.paper .dy .dq{border-top:1px dashed #c9a96e;padding-top:1.3mm;font-weight:700;font-size:9pt}
 .paper .ez-calc{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5mm}
 .paper .ez-calc span{border:1.3px solid #222;border-radius:2mm;padding:1.5mm 3.5mm;font-weight:800;font-size:13pt}
 .paper .ez-calc small{font-size:8pt;color:#666;margin-right:1.5mm}
@@ -996,6 +1009,8 @@ table.t td{border:1px solid #444;height:8.5mm;padding:0 2mm}
                 <label class="check"><input type="checkbox" id="ezpStory" checked> Geschichte &amp; Lösungsbogen (pro Team)</label>
                 <label class="check"><input type="checkbox" id="ezpPuz" checked> <span id="ezpPuzLbl">5 Rätselblätter (pro Team)</span></label>
                 <label class="check"><input type="checkbox" id="ezpCards" checked> Tipp- &amp; Buchstabenkarten (pro Team)</label>
+                <label class="check" id="ezpDiaryL"><input type="checkbox" id="ezpDiary" checked> Tagebuch-Seiten (pro Team, gegen den Code)</label>
+                <label class="check" id="ezpReflL"><input type="checkbox" id="ezpRefl" checked> Nachbesprechung &amp; Reflexionsblatt</label>
                 <label class="check"><input type="checkbox" id="ezpCert"> Urkunde (zum Ausfüllen)</label>
               </div>
               <div class="bar">
@@ -3019,29 +3034,31 @@ const ESC=[
     h:["Das Codewort hat 5 Buchstaben. Er fließt durch das Kabel zum Gerät.","S – T – R – O – M"]}
   ]},
  {id:"armut",t:"Die verschlossene Spendenkiste",goals:[1,2,10],c:"#d33a31",min:50,final:"HILFE",fh:"Das brauchen Menschen in Not – und ihr könnt sie geben.",
+  diary:{tt:"Lenas Tagebuch",intro:"Lena geht in eine 1. Klasse Mittelschule – so wie ihr. Ihre Familie hat wenig Geld. Mit jedem Schloss, das ihr öffnet, lest ihr eine Seite aus ihrem Tagebuch.",last:"Lenas Wunsch: „Ich wünsche mir, dass niemand ausgelacht wird, weil er weniger hat. Und dass alle mitfahren können, wenn die Klasse einen Ausflug macht.“",win:["Was würdet ihr Lena gerne sagen?","Was kann eure Klasse tun, damit sich niemand ausgeschlossen fühlt?"],
+   talk:[["Wichtig","In jeder Klasse kann es Kinder geben, deren Familie wenig Geld hat – oft sieht man es nicht. Sprecht über Lena, nicht über einzelne Kinder. Niemand muss etwas über die eigene Familie erzählen."],["Einstieg","Welche Tagebuchseite ist euch am meisten im Kopf geblieben? Warum?"],["Gefühle","Wie hat sich Lena am Mittwoch gefühlt? Und am Freitag? Was hat den Unterschied gemacht?"],["Armut bei uns","Woran merkt man Armut in Österreich? (Ausflüge, Heizen, Kleidung, Geburtstage, Hobbys) Warum sieht man sie oft nicht?"],["Nicht selbst schuld","Lenas Mama arbeitet – und trotzdem reicht das Geld nicht. Was könnten Gründe sein? (z. B. hohe Miete, wenig Lohn, nur ein Elternteil verdient)"],["Handeln","Was können wir als Klasse tun? (z. B. Ausflüge, die wenig kosten; niemanden wegen Kleidung auslachen; niemanden ausschließen; Schulsachen-Tausch)"],["Abschluss","Jedes Kind schreibt auf dem Reflexionsblatt einen Brief an Lena."]]},
   x:[
    {ty:"symbole",t:"Die Rechnung vom Sozialmarkt",intro:"Am Deckel klebt eine Rechnung vom Sozialmarkt – aber statt Zahlen stehen dort Bilder. Gleiche Bilder haben immer den gleichen Wert.",eq:[["#1","+","#1","+","#1","=",18],["#2","+","#2","−","#1","=",10],["#4","×","#2","=",24],["#10","−","#4","=",9]],q:["#2","×","#4","−","#10","+","#1"],code:"18",rw:"7",
-    h:["Beginnt oben: Drei Haus-Bilder ergeben 18.","Haus = 6, Schüssel = 8, Buch = 3, Pfeile = 12. Punkt vor Strich!"]},
+    h:["Beginnt oben: Drei Haus-Bilder ergeben 18.","Haus = 6, Schüssel = 8, Buch = 3, Pfeile = 12. Punkt vor Strich!"],pv:["Samstag", "Mama und ich waren im Sozialmarkt. Dort können Menschen mit wenig Geld günstiger einkaufen. Am Anfang habe ich mich geschämt und wollte, dass mich niemand sieht. Aber die Frau an der Kassa war so freundlich, dass ich am Ende gelacht habe.", "Warum schämen sich Menschen oft, wenn sie Hilfe brauchen? Muss man sich dafür schämen?"]},
    {ty:"projekte",t:"Die Ideen-Wand",intro:"Fünf Klassen haben Ideen für eine gerechtere Welt an die Wand gehängt. Zu welchem Ziel passt jede Idee am besten? Schreibt die fünf Zielnummern ohne Abstand hintereinander.",items:[["Spielsachen für Kinder aus Familien mit wenig Geld sammeln",[1,14]],["Übrig gebliebenes Brot einer Lebensmittel-Hilfe geben",[6,2]],["Kostenlose Lernhilfe für jüngere Kinder anbieten",[4,9]],["Ein Plakat: Mädchen und Buben bekommen gleich viel Taschengeld",[5,15]],["Eine Rampe bauen, damit alle Menschen in die Bücherei kommen",[10,3]]],code:"124510",rw:"1",
-    h:["Der Code hat sechs Ziffern, weil eine Zielnummer zweistellig ist.","Die Rampe gehört zu Ziel 10: Weniger Ungleichheiten."]}],
+    h:["Der Code hat sechs Ziffern, weil eine Zielnummer zweistellig ist.","Die Rampe gehört zu Ziel 10: Weniger Ungleichheiten."],pv:["Sonntag", "Ich habe viel nachgedacht. Wenig Geld zu haben heißt nicht, dass man weniger wert ist. Ich bin gut in Mathe, ich male gern, und ich habe Aylin. Wenn ich groß bin, möchte ich Lehrerin werden. Dann passe ich auf, dass in meiner Klasse niemand ausgelacht wird.", "Was macht einen Menschen wertvoll? Hat das etwas mit Geld zu tun?"]}],
   msg:["Klick! Das erste Schloss ist offen. Herr Berger atmet auf.","Die Hälfte ist geschafft! Durch einen Spalt seht ihr schon die Winterjacken.","Nur noch ein Schloss! Die Kiste wackelt schon …","Alle Schlösser sind offen! Jetzt fehlt nur noch das Endschloss."],
   al:["Achtung! Der Sozialmarkt holt die Kiste bald ab – die Hälfte der Zeit ist um!","Alarm! Nur noch 5 Minuten, dann kommt der Lieferwagen!"],
   story:"Eure Schule hat einen ganzen Monat lang für den Sozialmarkt gesammelt: Schulsachen, Winterjacken und Einkaufsgutscheine für Familien, die wenig Geld haben. Alles liegt in der großen Spendenkiste. Doch Schulwart Herr Berger hat die Kiste aus Versehen mit fünf Schlössern versperrt – und den Zettel mit den Codes verloren! Heute Nachmittag holt der Sozialmarkt die Kiste ab. Löst die Rätsel rund um Armut und Hilfe. Jedes geöffnete Schloss verrät euch einen Buchstaben für das Passwort.",
   win:"Die Spendenkiste springt auf! Pünktlich fährt der Lieferwagen vom Sozialmarkt vor. Viele Familien bekommen jetzt warme Jacken und volle Federpennale. Ihr habt gezeigt: Gemeinsam können wir etwas gegen Armut tun!",
   p:[
    {ty:"rechnen",t:"Die Flohmarkt-Kasse",intro:"Für die Spendenkiste hat eure Schule einen Flohmarkt gemacht. Herr Berger hat aufgeschrieben, wie viel an jedem Stand verkauft wurde. Für die Tische mussten 20 € Miete bezahlt werden. Was übrig bleibt, wird gerecht auf 4 Familien aufgeteilt.",cols:["Stand","verkauft","Preis pro Stück"],rows:[["Bücher","10 Stück","2 €"],["Spielsachen","10 Stück","3 €"],["Kuchenstücke","20 Stück","1 €"],["Pullover","6 Stück","5 €"]],q:"Wie viele Euro bekommt jede Familie?",code:"20",rw:"L",
-    h:["Rechnet zuerst für jeden Stand: Stück × Preis. Dann alles zusammen, dann die Miete weg.","20 + 30 + 20 + 30 = 100. Minus 20 sind 80. Jetzt durch 4."],
+    h:["Rechnet zuerst für jeden Stand: Stück × Preis. Dann alles zusammen, dann die Miete weg.","20 + 30 + 20 + 30 = 100. Minus 20 sind 80. Jetzt durch 4."],pv:["Montag", "Heute hat unsere Lehrerin gesagt, dass der Schulausflug 25 Euro kostet. Alle haben gejubelt. Ich habe nichts gesagt. Mama arbeitet im Supermarkt, aber das Geld reicht trotzdem oft nicht. Ich habe erzählt, dass ich an dem Tag einen Arzttermin habe. Das stimmt gar nicht.", "Warum hat Lena geschwindelt? Wie könnte eine Klasse helfen, ohne dass es für Lena peinlich ist?"],
     pro:{t:"Die Flohmarkt-Kasse",intro:"Für die Spendenkiste hat eure Schule einen Flohmarkt gemacht. Herr Berger hat aufgeschrieben, wie viel an jedem Stand verkauft wurde. Für die Tische mussten 12 € Miete bezahlt werden. Was übrig bleibt, wird gerecht auf 4 Familien aufgeteilt.",cols:["Stand","verkauft","Preis pro Stück"],rows:[["Bücher","18 Stück","2 €"],["Spielsachen","14 Stück","3 €"],["Kuchenstücke","45 Stück","1 €"],["Pullover","9 Stück","5 €"]],q:"Wie viele Euro bekommt jede Familie?",code:"39",rw:"L",
     h:["Rechnet zuerst für jeden Stand: Stück × Preis. Dann alles zusammen, dann die Miete weg.","36 + 42 + 45 + 45 = 168. Minus 12 sind 156. Jetzt durch 4."]}},
    {ty:"einkauf",t:"Das Einkaufs-Spiel",intro:"Familie Huber hat diese Woche nur noch 14 € für den Einkauf. Sie braucht von jeder Sorte genau eine Sache. Kauft so ein, dass ihr genau 14 € ausgebt – keinen Cent mehr und keinen Cent weniger. Es gibt nur eine Möglichkeit! Die Buchstaben auf euren Waren ergeben von oben nach unten das Codewort.",budget:14,
     cats:[["Brot",[["Vollkornbrot",3.5,"K"],["6 Semmeln",3,"R"],["Toastbrot",2,"T"]]],["Milch",[["Milch 1 l",1,"A"],["Bio-Milch 1 l",2,"O"],["Kakao-Drink",1.5,"U"]]],["Gemüse",[["Karotten 1 kg",2.5,"F"],["Paprika",3.5,"S"],["Tomaten",3,"W"]]],["Obst",[["Erdbeeren",3,"N"],["Äpfel 1 kg",2.5,"I"],["Bananen 1 kg",2,"E"]]],["Für die Schule",[["Füllfeder",7.5,"D"],["Schulheft",1,"B"],["Malkasten",6.5,"L"]]]],code:"TAFEL",rw:"E",
-    h:["Kauft zuerst überall das Billigste. Wie viel Geld bleibt dann noch übrig?","Das Billigste kostet zusammen 8,50 €. Es fehlen also noch 5,50 €. Tauscht genau eine Sache gegen eine teurere – um wie viel ist sie teurer?"]},
+    h:["Kauft zuerst überall das Billigste. Wie viel Geld bleibt dann noch übrig?","Das Billigste kostet zusammen 8,50 €. Es fehlen also noch 5,50 €. Tauscht genau eine Sache gegen eine teurere – um wie viel ist sie teurer?"],pv:["Dienstag", "Einkaufen mit Mama. Sie rechnet im Kopf immer mit. Ich habe die Erdbeeren gesehen, aber nicht gefragt. Ich weiß ja, dass sie zu teuer sind. Dafür hat Mama mir einen Malkasten für die Schule gekauft. Sie hat gesagt: „Das ist wichtiger.“", "Ihr musstet gerade selbst mit 14 € auskommen. Was war schwierig? Wie wäre es, wenn das jede Woche so ist?"]},
    {ty:"wf",t:"Stimmt das?",intro:"Acht Aussagen über Armut – nur die richtigen zählen. Ihre Buchstaben ergeben von oben nach unten das Codewort. Achtung, manche sind knifflig!",st:[["Armut bedeutet nur, dass man kein Geld für Süßigkeiten hat.",0,"S"],["Auch Menschen, die arbeiten gehen, können arm sein.",1,"M"],["Auch in Österreich gibt es Kinder, die von Armut bedroht sind.",1,"I"],["Ein Sozialmarkt ist ein Geschäft, in dem nur reiche Menschen einkaufen dürfen.",0,"O"],["Armut kann bedeuten, dass man die Wohnung im Winter nicht warm heizen kann.",1,"E"],["Kinder aus armen Familien sind weniger klug als andere Kinder.",0,"R"],["Weltweit leben heute weniger Menschen in sehr großer Armut als vor 30 Jahren.",1,"T"],["Eine gute Schulbildung hilft, später nicht arm zu sein.",1,"E"]],code:"MIETE",rw:"H",
-    h:["Fünf Aussagen sind richtig.","Das Codewort ist Geld, das man jeden Monat für die Wohnung zahlt."]},
+    h:["Fünf Aussagen sind richtig.","Das Codewort ist Geld, das man jeden Monat für die Wohnung zahlt."],pv:["Mittwoch", "In der Pause hat Tim über meine Schuhe gelacht, weil sie schon alt sind. Ein paar andere haben mitgelacht. Ich habe so getan, als wäre es mir egal. Am Abend habe ich in meinem Zimmer geweint.", "Was hättet ihr gemacht, wenn ihr daneben gestanden wärt? Was könnte man zu Tim sagen?"]},
    {ty:"caesar",t:"Herrn Bergers Geheimschrift",intro:"Herr Berger hat sich ein langes Wort in Geheimschrift notiert. Es sagt, was eine gute Schule ausmacht.",enc:"EZXFRRJSMFQY",shift:5,key:"Den Schlüssel hat Herr Berger versteckt: „Jeder Buchstabe wurde nach hinten verschoben – um so viele Stellen, wie die Nummer von ‚Keine Armut‘ und die Nummer von ‚Hochwertige Bildung‘ zusammen ergeben.“",code:"ZUSAMMENHALT",rw:"F",
-    h:["Keine Armut ist Ziel 1, Hochwertige Bildung ist Ziel 4. Also 5 Stellen zurück.","E wird zu Z, Z wird zu U. Das Wort hat 12 Buchstaben und beginnt mit ZUSAMMEN."]},
+    h:["Keine Armut ist Ziel 1, Hochwertige Bildung ist Ziel 4. Also 5 Stellen zurück.","E wird zu Z, Z wird zu U. Das Wort hat 12 Buchstaben und beginnt mit ZUSAMMEN."],pv:["Donnerstag", "In meinem Zimmer war es so kalt, dass ich die Hausübung mit Jacke gemacht habe. Mama spart beim Heizen. Dann hat mich meine Freundin Aylin zum Lernen eingeladen. Bei ihr war es warm, und wir haben zusammen Mathe geübt. Sie hat nicht gefragt, warum. Sie war einfach da.", "Aylin hat Lena geholfen, ohne viel darüber zu reden. Welche kleinen Dinge können Freundinnen und Freunde tun?"]},
    {ty:"a1z26",t:"Der Rechen-Zettel",intro:"Durch einen Schlitz seht ihr einen Zettel mit Rechnungen. Jedes Ergebnis steht für einen Buchstaben im Alphabet (A = 1, B = 2 …). Das Wort ist etwas, das jeder Mensch braucht.",ex:["4 × 6 − 1","45 : 3","2 × 2 × 2","7 + 7","3 × 7","28 : 2","50 − 43"],nums:[23,15,8,14,21,14,7],code:"WOHNUNG",rw:"I",
-    h:["Rechnet jede Aufgabe aus und schaut in der Tabelle nach. 4 × 6 − 1 = 23 = W.","Das Wort beginnt mit WOH."]}
+    h:["Rechnet jede Aufgabe aus und schaut in der Tabelle nach. 4 × 6 − 1 = 23 = W.","Das Wort beginnt mit WOH."],pv:["Freitag", "Mila hat Geburtstag, und die ganze Klasse ist eingeladen. Ich habe kein Geld für ein Geschenk. Fast wäre ich nicht hingegangen. Aber Aylin hatte eine Idee: Ich male Mila ein Bild von ihrem Hund. Mila hat sich so gefreut, dass sie es gleich aufgehängt hat!", "Ist ein Geschenk nur dann etwas wert, wenn es viel kostet? Welche Geschenke kosten kein Geld?"]}
   ]}
 ];
 
@@ -3275,7 +3292,9 @@ function ezRender(){
   let main="";
   if(EZ.view==="map"){
     const all=st.solved.every(Boolean);
+    const dn=r.diary?list.filter((p,i)=>st.solved[i]&&p.pv).length:0;
     main=`<div class="ez-story">${esc(r.story)}</div>
+      ${r.diary?`<div class="ez-diarybar"><span>📖 <b>${esc(r.diary.tt)}</b> · ${dn} von ${list.filter(p=>p.pv).length} Seiten freigeschaltet</span>${dn?`<button class="ez-btn" type="button" data-ez="diary">Tagebuch lesen</button>`:`<span class="note">${esc(r.diary.intro)}</span>`}</div>`:""}
       <div class="ez-map">${list.map((p,i)=>`<button class="ez-tile ${st.solved[i]?"ok":""}${i>=5?" pro":""}${EZ.pop===i?" just":""}" type="button" data-ez="open" data-i="${i}">${PADLOCK(!!st.solved[i],34)}<span class="no">${i<5?"Schloss":"Geheimschloss"} ${i+1}</span><b>${esc(p.t)}</b><span class="st">${st.solved[i]?(i<5?"Geöffnet · Buchstabe ":"Geöffnet · Ziffer ")+p.rw:"Verschlossen"}</span></button>`).join("")}
       <button class="ez-tile chest" type="button" data-ez="final" ${all?"":"disabled"}>${PADLOCK(false,34)}<span class="no">Endschloss</span><b>${st.mode==="profi"?"Passwort + Geheimzahl":"Das Passwort"}</b><span class="st">${all?"Bereit zum Öffnen!":`Erst alle ${n} Schlösser öffnen`}</span></button></div>`;
     EZ.pop=null;
@@ -3287,16 +3306,21 @@ function ezRender(){
       ${ezLockHTML(fin)}
       <div class="ez-hints"><button class="ez-btn" type="button" data-ez="fhint" ${st.fhint?"disabled":""}>Tipp anzeigen${st.penOn?" (+1 min)":""}</button></div>
       ${st.fhint?`<div class="ez-hint"><b>Tipp:</b> ${esc(r.fh)}</div>`:""}</div>`;
+  }else if(EZ.view==="diary"){
+    const pages=list.filter((p,i)=>st.solved[i]&&p.pv);
+    main=`<div class="ez-puz"><span class="no" style="opacity:.7;font-weight:700">TAGEBUCH</span><h2>${esc(r.diary.tt)}</h2><p class="ez-txt">${esc(r.diary.intro)}</p>${pages.map(p=>ezDiaryHTML(r,p,false)).join("")}
+      <div class="bar"><button class="ez-btn gold" type="button" data-ez="map">Zur Übersicht</button></div></div>`;
   }else if(EZ.view==="win"){
     const used=st.hints.reduce((a,b)=>a+b,0)+st.fhint;
     main=`<div class="ez-win">${CHEST}<h2>Geschafft!</h2><div class="word">${ezFinal(r,st.mode)}</div><p class="ez-txt" style="max-width:60ch">${esc(r.win)}</p>
+      ${r.diary?`<div class="ez-diary last"><p>${esc(r.diary.last)}</p><div class="dq">💬 Bevor ihr die Kiste ausräumt, sprecht im Team: ${r.diary.win.map(esc).join(" ")}</div></div>`:""}
       <p class="ez-txt"><b>${esc(st.team)}</b>${st.mode==="profi"?" · Profi-Modus":""} · Zeit: <b>${mmss(ezElapsed())}</b>${st.pen?` (davon ${mmss(st.pen)} Strafzeit)`:""} · Tipps: <b>${used}</b></p>
       <div class="bar" style="justify-content:center"><button class="ez-btn gold" type="button" data-ez="cert">Urkunde ${STANDALONE?"drucken":"speichern"}</button>${STANDALONE?`<button class="ez-btn" type="button" data-ez="certsave">Urkunde speichern</button>`:""}<button class="ez-btn" type="button" data-ez="close">Schließen</button></div><p class="ez-fb" id="ezCertMsg"></p></div>`;
   }else{
     const i=EZ.view, p=list[i], solved=st.solved[i], hn=st.hints[i];
     const c=st.solved.filter(Boolean).length;
     main=`<div class="ez-puz${i>=5?" pro":""}"><span class="no" style="opacity:.7;font-weight:700">${i<5?"SCHLOSS":"GEHEIMSCHLOSS"} ${i+1}</span><h2>${esc(p.t)}</h2>${ezBody(p,false)}
-      ${solved?`<div class="ez-lock ok">${PADLOCK(true,56)}<div><div class="ez-fb ok">Geöffnet! Code: ${p.code} · Eure ${i<5?"Buchstabe":"Ziffer"}: <b style="font-size:1.4em">${p.rw}</b></div>${EZ.just===i?`<div class="ez-news"><b>Neue Nachricht:</b> ${esc(ezMsg(r,c,n))}</div>`:""}</div><button class="ez-btn gold" type="button" data-ez="map">Zur Übersicht</button></div>`:ezLockHTML(p.code)}
+      ${solved?`<div class="ez-lock ok">${PADLOCK(true,56)}<div><div class="ez-fb ok">Geöffnet! Code: ${p.code} · Eure ${i<5?"Buchstabe":"Ziffer"}: <b style="font-size:1.4em">${p.rw}</b></div>${EZ.just===i?`<div class="ez-news"><b>Neue Nachricht:</b> ${esc(ezMsg(r,c,n))}</div>`:""}</div><button class="ez-btn gold" type="button" data-ez="map">Zur Übersicht</button></div>${p.pv&&r.diary?ezDiaryHTML(r,p,EZ.just===i):""}`:ezLockHTML(p.code)}
       ${solved?"":`<div class="ez-hints"><button class="ez-btn" type="button" data-ez="hint" ${hn>=2?"disabled":""}>${hn===0?"Tipp 1 anzeigen":hn===1?"Tipp 2 anzeigen":"Keine Tipps mehr"}${hn<2&&st.penOn?" (+1 min)":""}</button></div>`}
       ${p.h.slice(0,solved?0:hn).map((t,k)=>`<div class="ez-hint"><b>Tipp ${k+1}:</b> ${esc(t)}</div>`).join("")}</div>`;
     EZ.just=null;
@@ -3306,6 +3330,9 @@ function ezRender(){
   if(EZ.view==="win") ezConfetti();
   const dark=$("#ezDark"); if(dark) ezFlashlight(dark);
   const inp=$("#ezIn"); if(inp) setTimeout(()=>inp.focus({preventScroll:true}),50);
+}
+function ezDiaryHTML(r,p,fresh){
+  return `<div class="ez-diary${fresh?" fresh":""}"><div class="hd">📖 ${esc(r.diary.tt)} · ${esc(p.pv[0])}</div><p>${esc(p.pv[1])}</p><div class="dq">💬 Sprecht kurz im Team: ${esc(p.pv[2])}</div></div>`;
 }
 function ezFlashlight(box){
   const set=e=>{const r=box.getBoundingClientRect();box.style.setProperty("--lx",(e.clientX-r.left)+"px");box.style.setProperty("--ly",(e.clientY-r.top)+"px");box.classList.add("lit");};
@@ -3345,6 +3372,7 @@ $("#esc").addEventListener("click",e=>{
   if(a==="go"){st.start=Date.now();ezStore();EZS.start();EZ.view="map";ezRender();return;}
   if(a==="skip"){clearInterval(EZ.typeT);$("#ezType").textContent=r.story;b.hidden=true;return;}
   if(a==="map"){EZ.view="map";ezRender();return;}
+  if(a==="diary"){EZ.view="diary";ezRender();$("#esc").scrollTop=0;return;}
   if(a==="open"){EZ.view=+b.dataset.i;ezRender();return;}
   if(a==="final"){EZ.view="final";ezRender();return;}
   if(a==="hint"){if(st.hints[EZ.view]<2){st.hints[EZ.view]++;ezStore();ezPenalty(60000,"+1 min");}ezRender();return;}
@@ -3430,23 +3458,50 @@ function ezCert(r,st){
     ${ezBadges(r)}
     <div style="display:flex;gap:30mm;margin-top:10mm;font-size:10pt;color:#555"><div style="border-top:1px solid #555;width:55mm;padding-top:1mm">Spielleitung</div><div style="border-top:1px solid #555;width:55mm;padding-top:1mm">Freiday-Werkstatt</div></div></div>`;
 }
+function ezDiarySheet(r){
+  const list=ezList(r,ezpMode()).filter(p=>p.pv), rows=Math.ceil(list.length/2);
+  return `<div class="ws" style="gap:3mm">${ezHead(esc(r.diary.tt),"Escape-Room · "+esc(r.t)+" · Ausschneiden: Jede Seite gibt es zusammen mit der Buchstaben- oder Ziffernkarte",r)}
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(${Math.max(rows,3)},1fr);gap:3mm">${list.map(p=>{const i=ezList(r,ezpMode()).indexOf(p);return `<div class="dy"><div class="dh"><span>📖 ${esc(p.pv[0])}</span><small>nach ${lname(i)}</small></div><p>${esc(p.pv[1])}</p><div class="dq">💬 ${esc(p.pv[2])}</div></div>`;}).join("")}</div>
+    <div class="foot"><span>Freiday-Werkstatt · Escape-Room</span><span>${esc(r.t)}</span></div></div>`;
+}
+function ezTalkSheet(r){
+  return `<div class="ws">${ezHead("Nachbesprechung: "+esc(r.diary.tt),"Lehrerblatt · ca. 10–15 Minuten nach dem Escape-Room",r)}
+    ${BOX("Worum es geht","",`<div style="font-size:10pt;line-height:1.45">${esc(r.diary.intro)} Die Tagebuchseiten zeigen Armut so, wie Kinder sie in Österreich erleben können: Ausflüge, Einkaufen, Kleidung, Heizen, Geburtstage. Ziel ist, dass die Kinder sich in Lena hineinversetzen und überlegen, was sie selbst tun können.</div>`)}
+    ${BOX("Gesprächsimpulse","",`<table class="t plan">${r.diary.talk.map((t,k)=>`<tr${k?"":` style="background:#fdf1ee"`}><td style="width:24%"><b>${esc(t[0])}</b></td><td style="font-size:10pt">${esc(t[1])}</td></tr>`).join("")}</table>`)}
+    ${BOX("Lenas Wunsch zum Schluss","",`<div class="text-box" style="font-size:10.5pt">${esc(r.diary.last)}</div>`)}
+    ${BOX("Notizen","",`<div class="lines grow"></div>`,"flex:1")}
+    <div class="foot"><span>Freiday-Werkstatt · Escape-Room</span><span>Lehrerblatt</span></div></div>`;
+}
+function ezReflSheet(r){
+  const feel=["traurig","beschämt","einsam","wütend","ängstlich","froh","erleichtert","stolz","mutig","dankbar"];
+  return `<div class="ws">${ezHead("Nachgedacht: "+esc(r.diary.tt),"Reflexionsblatt · Escape-Room „"+esc(r.t)+"“",r)}
+    <div class="row" style="flex:none;font-size:11pt;gap:6mm"><span style="flex:1">Name: <span style="display:inline-block;border-bottom:1px solid #555;width:70%"></span></span><span>Datum: <span style="display:inline-block;border-bottom:1px solid #555;width:30mm"></span></span></div>
+    ${BOX("1. Wie hat sich Lena in dieser Woche gefühlt?","Kreise alle Gefühle ein, die passen.",`<div style="display:flex;flex-wrap:wrap;gap:2.5mm;font-size:11pt">${feel.map(f=>`<span style="border:1.2px solid #555;border-radius:5mm;padding:1mm 4mm">${f}</span>`).join("")}</div>`)}
+    ${BOX("2. Welche Tagebuchseite hat dich am meisten berührt? Warum?","",`<div class="lines grow" style="min-height:22mm"></div>`,"flex:1")}
+    ${BOX("3. Das kann ich tun, damit sich niemand in meiner Klasse ausgeschlossen fühlt:","",`<div class="lines grow" style="min-height:22mm"></div>`,"flex:1")}
+    ${BOX("4. Ein Brief an Lena","Liebe Lena, …",`<div class="lines grow" style="min-height:34mm"></div>`,"flex:1.4")}
+    <div class="foot"><span>Freiday-Werkstatt · Escape-Room</span><span>${esc(r.t)}</span></div></div>`;
+}
 function ezPagesFor(r){
   const pages=[], list=ezList(r,ezpMode());
   if($("#ezpTeacher").checked) pages.push({html:ezTeacherSheet(r)});
   if($("#ezpStory").checked) pages.push({html:ezStorySheet(r)});
   if($("#ezpPuz").checked) list.forEach((p,i)=>pages.push({html:ezPuzSheet(r,i)}));
   if($("#ezpCards").checked) pages.push({html:ezCardsSheet(r),cls:"cardpage"});
+  if(r.diary&&$("#ezpDiary").checked) pages.push({html:ezDiarySheet(r)});
+  if(r.diary&&$("#ezpRefl").checked){pages.push({html:ezTalkSheet(r)});pages.push({html:ezReflSheet(r)});}
   if($("#ezpCert").checked) pages.push({html:ezCert(r,null)});
   return pages;
 }
 function ezPreview(){
   if(document.body.classList.contains("student")) return;
+  $("#ezpDiaryL").hidden=$("#ezpReflL").hidden=!ezRoom().diary;
   $("#ezpPuzLbl").textContent=ezList(ezRoom(),ezpMode()).length+" Rätselblätter (pro Team)";
   const pages=ezPagesFor(ezRoom());
   if(!pages.length){$("#ezPages").innerHTML=`<p class="note">Wähle links aus, was gedruckt werden soll.</p>`;return;}
   showPages($("#ezPages"),pages,`${pages.length} ${pages.length===1?"Blatt":"Blätter"} A4`);
 }
-["#ezpTeacher","#ezpStory","#ezpPuz","#ezpCards","#ezpCert","#ezpMode"].forEach(id=>$(id).addEventListener("change",ezPreview));
+["#ezpTeacher","#ezpStory","#ezpPuz","#ezpCards","#ezpCert","#ezpMode","#ezpDiary","#ezpRefl"].forEach(id=>$(id).addEventListener("change",ezPreview));
 function ezDoc(){const r=ezRoom();const pages=ezPagesFor(r);
   let doc=makeDoc(pages.map(p=>p.html),"Escape-Room "+r.t);
   if($("#ezpCards").checked){let n=0;const idx=pages.findIndex(p=>p.cls==="cardpage");doc=doc.replace(/<div class="paper">/g,m=>(n++===idx?'<div class="paper cardpage">':m));}
