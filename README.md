@@ -9,7 +9,7 @@ Direkt zu einer Übung: `#schueler-detektiv`, `#schueler-nummer`, `#schueler-wf-
 
 Digitale Arbeitsblätter: `#schueler-blatt-logbuch-13` – statt `logbuch` geht auch `steckbrief`, `ideen`, `recherche`, `reflexion`, `lesen`, `merk`, `abc`, `elfchen`, `zeitung`, `slogan`, `plakat`, `brief`, `comic`, `erfinder` oder `check` (bei `brief` und `check` ohne Zielnummer).
 
-Escape-Rooms: `#schueler-escape-meer`, `#schueler-escape-klima`, `#schueler-escape-garten`, `#schueler-escape-agenda`, `#schueler-escape-fair`, `#schueler-escape-gesund`, `#schueler-escape-erfinder`. Mit `-profi` am Ende startet der Profi-Modus, z. B. `#schueler-escape-meer-profi`.
+Escape-Rooms: `#schueler-escape-meer`, `#schueler-escape-klima`, `#schueler-escape-garten`, `#schueler-escape-agenda`, `#schueler-escape-fair`, `#schueler-escape-gesund`, `#schueler-escape-erfinder`. Mit einem solchen Link sehen die Kinder nur diesen einen Raum und geben nur noch ihren Teamnamen ein. Einstellungen hängen am Link: `-profi` oder `-entdecker`, die Minuten (`-0` = ohne Zeitlimit) und `-strafe` für Strafzeit, z. B. `#schueler-escape-meer-profi-50-strafe`.
 
 ## Inhalt
 

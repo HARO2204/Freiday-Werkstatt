@@ -548,6 +548,11 @@ body:not(.student) .read-card{order:2}
 a{color:var(--accent)}
 
 /* Schüleransicht */
+body.ez-only .tabs, body.ez-only #escRooms, body.ez-only .student-only{display:none!important}
+.ez-startcard{max-width:720px;margin:0 auto;width:100%}
+.ez-startcard h3{font-size:clamp(26px,4vw,36px);margin:4px 0}
+.ez-startcard .gl{display:flex;gap:6px;flex-wrap:wrap}.ez-startcard .gl img{width:44px;height:44px;border-radius:8px}
+.ez-facts{display:flex;flex-wrap:wrap;gap:8px}.ez-facts span{background:var(--chip,rgba(127,127,127,.15));border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
 body.student .shelf, body.student .teacher-only, body.student .tab:not([data-tab="uebungen"]):not([data-tab="raetsel"]):not([data-tab="still"]):not([data-tab="digital"]):not([data-tab="escape"]){display:none!important}
 body.student .layout{grid-template-columns:minmax(0,1fr)}
 
@@ -3056,7 +3061,7 @@ function ezBody(p,paper){
 }
 
 /* Spielstand */
-const EZ={room:"meer",mode:"entdecker",st:null,view:"map",timer:null};
+const EZ={room:"meer",mode:"entdecker",st:null,view:"map",timer:null,lock:null};
 const ezRoom=()=>ESC.find(r=>r.id===EZ.room);
 const ezKey=id=>"fd-esc-"+id;
 function ezLoad(id){try{const v=JSON.parse(localStorage.getItem(ezKey(id))||"null");if(v&&!v.mode)v.mode="entdecker";return v;}catch(e){return null;}}
@@ -3080,11 +3085,43 @@ function morsePlay(word,btn){
 }
 
 /* Auswahl + Detail */
+function ezLink(r){
+  const mi=$("#ezMin"), pe=$("#ezPenOn");
+  const min=mi?+mi.value:ezMinDefault(r,EZ.mode), pen=pe?pe.checked:EZ.mode==="profi";
+  return PAGES_URL+"#schueler-escape-"+r.id+"-"+EZ.mode+"-"+min+(pen?"-strafe":"");
+}
+function ezLinkUpdate(){
+  const r=ezRoom(), link=ezLink(r), c=$("#ezLinkCode"); if(!c) return;
+  c.textContent=link; drawQR($("#ezQr"),300,link);
+}
+function renderEscapeLocked(){
+  const r=ezRoom(), L=EZ.lock, saved=ezLoad(r.id), sameMode=saved&&saved.mode===EZ.mode;
+  const prog=saved&&!saved.end&&sameMode?saved.solved.filter(Boolean).length:null;
+  const team=$("#ezTeam")?.value??saved?.team??"";
+  const n=ezList(r,EZ.mode).length;
+  $("#escDetail").innerHTML=`<div class="esc-card ez-startcard"><span class="lbl">Escape-Room${EZ.mode==="profi"?" · Profi":""}</span><h3>${esc(r.t)}</h3>
+      <div class="gl">${r.goals.map(g=>`<img src="${ICON[g]}" alt="Ziel ${g}" title="Ziel ${g}: ${esc(goal(g).name)}">`).join("")}</div>
+      <div class="ez-facts"><span>${n} Schlösser + Endschloss</span><span>${L.min?L.min+" Minuten":"ohne Zeitlimit"}</span>${L.pen?"<span>mit Strafzeit</span>":""}</div>
+      <p class="story">${esc(r.story)}</p>
+      <div class="bar"><button class="btn" type="button" id="ezReadStory">🔊 Vorlesen</button></div>
+      <div class="field"><label class="lbl" for="ezTeam">Euer Teamname</label><input id="ezTeam" type="text" value="${esc(team)}" placeholder="z. B. Die Meeresretter"></div>
+      <label class="check"><input type="checkbox" id="ezSnd" checked> Töne und Alarm</label>
+      ${prog!==null?`<div class="bar"><button class="btn primary" type="button" id="ezGo" style="font-size:18px;padding:12px 26px">Weiterspielen (${prog} von ${saved.solved.length} gelöst)</button><button class="btn" type="button" id="ezNewAsk">Neu starten</button></div><div id="ezNewConfirm"></div>`
+        :`<div class="bar"><button class="btn primary" type="button" id="ezStart" style="font-size:18px;padding:12px 26px">Escape-Room starten</button></div>`}
+    </div>`;
+  $("#ezReadStory").onclick=()=>speakToggle(r.story,$("#ezReadStory"));
+  if(!("speechSynthesis" in window)) $("#ezReadStory").hidden=true;
+  const st=$("#ezStart"); if(st) st.onclick=ezNew;
+  const go=$("#ezGo"); if(go) go.onclick=()=>{EZ.st=saved;EZ.view=saved.start?"map":"intro";ezOpen();};
+  const na=$("#ezNewAsk"); if(na) na.onclick=()=>{$("#ezNewConfirm").innerHTML=`<div class="dg-confirm"><span>Den bisherigen Fortschritt löschen?</span><button class="btn" type="button" id="ezNewYes" style="border-color:var(--bad)">Ja, neu starten</button><button class="btn" type="button" id="ezNewNo">Nein</button></div>`;
+    $("#ezNewYes").onclick=ezNew;$("#ezNewNo").onclick=()=>$("#ezNewConfirm").innerHTML="";};
+}
 function renderEscape(){
+  if(EZ.lock){renderEscapeLocked();return;}
   $("#escRooms").innerHTML=ESC.map(r=>`<button class="esc-room" type="button" data-r="${r.id}" aria-pressed="${r.id===EZ.room}">
     <div class="band" style="background:${r.c}">Escape-Room</div>
     <div class="bd"><b>${esc(r.t)}</b><span>Entdecker: 5 Schlösser · Profi: 7 Schlösser</span><div class="gl">${r.goals.map(n=>`<img src="${ICON[n]}" alt="Ziel ${n}" title="Ziel ${n}: ${esc(goal(n).name)}">`).join("")}</div></div></button>`).join("");
-  const r=ezRoom(), saved=ezLoad(r.id), link=PAGES_URL+"#schueler-escape-"+r.id+(EZ.mode==="profi"?"-profi":"");
+  const r=ezRoom(), saved=ezLoad(r.id), link=PAGES_URL+"#schueler-escape-"+r.id+"-"+EZ.mode+"-"+ezMinDefault(r,EZ.mode)+(EZ.mode==="profi"?"-strafe":"");
   const prog=saved&&!saved.end?saved.solved.filter(Boolean).length:null;
   const team=$("#ezTeam")?.value??saved?.team??"";
   $("#escDetail").innerHTML=`<div class="esc-card"><span class="lbl">Die Geschichte</span><h3>${esc(r.t)}</h3><p class="story">${esc(r.story)}</p>
@@ -3102,14 +3139,15 @@ function renderEscape(){
         :`<div class="bar"><button class="btn primary" type="button" id="ezStart" style="font-size:17px;padding:10px 22px">Escape-Room starten</button></div>`}
       <div class="teacher-only" style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px">
         <div class="qr-code" id="ezQr" style="width:150px;height:150px"></div>
-        <div style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:8px"><b>QR-Code für die Teams (${EZ.mode==="profi"?"Profi":"Entdecker"})</b><span class="note">Jedes Team spielt auf einem iPad. Der Fortschritt bleibt gespeichert, auch wenn die Seite geschlossen wird.</span>
-          <div class="qr-url"><code>${esc(link)}</code></div><div class="bar"><button class="btn" type="button" id="ezQrBig">Groß zeigen</button></div></div>
+        <div style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:8px"><b>QR-Code für die Teams (${EZ.mode==="profi"?"Profi":"Entdecker"})</b><span class="note">Wer scannt, landet direkt in diesem Raum – mit der gewählten Schwierigkeit, Zeit und Strafzeit. Die Kinder geben nur noch ihren Teamnamen ein. Der Fortschritt bleibt gespeichert.</span>
+          <div class="qr-url"><code id="ezLinkCode">${esc(link)}</code></div><div class="bar"><button class="btn" type="button" id="ezQrBig">Groß zeigen</button></div></div>
       </div></div>`;
   drawQR($("#ezQr"),300,link);
+  $("#ezMin").onchange=ezLinkUpdate; $("#ezPenOn").onchange=ezLinkUpdate;
   $("#ezReadStory").onclick=()=>speakToggle(r.story,$("#ezReadStory"));
   if(!("speechSynthesis" in window)) $("#ezReadStory").hidden=true;
   $("#ezModeSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;EZ.mode=b.dataset.m;$("#ezpMode").value=EZ.mode;renderEscape();};
-  $("#ezQrBig").onclick=()=>{$("#qrOverlay").hidden=false;drawQR($("#qrBigCode"),640,link);$("#qrBigLabel").textContent="Escape-Room: "+r.t+(EZ.mode==="profi"?" (Profi)":"");$("#qrClose").focus();};
+  $("#ezQrBig").onclick=()=>{$("#qrOverlay").hidden=false;drawQR($("#qrBigCode"),640,ezLink(r));$("#qrBigLabel").textContent="Escape-Room: "+r.t+(EZ.mode==="profi"?" (Profi)":"");$("#qrClose").focus();};
   const st=$("#ezStart"); if(st) st.onclick=ezNew;
   const go=$("#ezGo"); if(go) go.onclick=()=>{EZ.st=saved;EZ.view=saved.start?"map":"intro";ezOpen();};
   const na=$("#ezNewAsk"); if(na) na.onclick=()=>{$("#ezNewConfirm").innerHTML=`<div class="dg-confirm"><span>Den bisherigen Fortschritt löschen?</span><button class="btn" type="button" id="ezNewYes" style="border-color:var(--bad)">Ja, neu starten</button><button class="btn" type="button" id="ezNewNo">Nein</button></div>`;
@@ -3125,7 +3163,8 @@ function speakToggle(text,btn){
 $("#escRooms").addEventListener("click",e=>{const b=e.target.closest(".esc-room");if(!b)return;EZ.room=b.dataset.r;renderEscape();});
 function ezNew(){
   const r=ezRoom(), n=ezList(r,EZ.mode).length;
-  EZ.st={team:($("#ezTeam").value||"").trim()||"Unser Team",mode:EZ.mode,min:+$("#ezMin").value,penOn:$("#ezPenOn").checked,pen:0,start:0,
+  const L=EZ.lock;
+  EZ.st={team:($("#ezTeam").value||"").trim()||"Unser Team",mode:EZ.mode,min:L?L.min:+$("#ezMin").value,penOn:L?L.pen:$("#ezPenOn").checked,pen:0,start:0,
     solved:Array(n).fill(0),hints:Array(n).fill(0),fhint:0,end:0,al:[0,0,0]};
   ezStore(); EZ.view="intro"; ezOpen();
 }
@@ -3361,11 +3400,16 @@ function setMode(m){
 function applyView(){
   const h=location.hash.slice(1);
   const bl=h.match(/^schueler-blatt-([a-z]+)(?:-(\d{1,2}))?$/);
-  const ex=h.match(/^schueler-escape-([a-z]+)(?:-(profi|entdecker))?$/);
+  const ex=h.match(/^schueler-escape-([a-z]+)((?:-[a-z0-9]+)*)$/);
+  EZ.lock=null; document.body.classList.remove("ez-only");
   if(ex&&ESC.some(r=>r.id===ex[1])){
-    document.body.classList.add("student"); document.querySelector(".student-only").hidden=false;
+    document.body.classList.add("student","ez-only"); document.querySelector(".student-only").hidden=false;
     $("#viewToggle").textContent="Zurück zur Lehrer-Ansicht"; DG.locked=false;
-    EZ.room=ex[1]; if(ex[2]) EZ.mode=ex[2]; $("#ezpMode").value=EZ.mode; setTab("escape"); return;
+    const opt=ex[2].split("-").filter(Boolean), r=ESC.find(x=>x.id===ex[1]);
+    EZ.room=r.id; EZ.mode=opt.includes("profi")?"profi":"entdecker";
+    const num=opt.find(o=>/^\d+$/.test(o));
+    EZ.lock={min:num!==undefined?Math.min(120,+num):ezMinDefault(r,EZ.mode),pen:opt.includes("strafe")||(!opt.includes("ohnestrafe")&&num===undefined&&EZ.mode==="profi")};
+    $("#ezpMode").value=EZ.mode; setTab("escape"); renderEscape(); scrollTo(0,0); return;
   }
   const m=bl?null:h.match(/^schueler(?:-(detektiv|nummer|bild|wf|kreuz|wort|lesen|merk)(?:-(\d{1,2}))?)?$/);
   const st=!!(m||bl);
